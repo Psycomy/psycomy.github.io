@@ -264,8 +264,7 @@ def check_experience_detail(html: str, css: str, page: Page) -> list[str]:
 
 
 PROJECTS = {"MikroBlockList": "https://github.com/Psycomy/MikroBlockList",
-            "oxidized-proxmox-lxc": "https://github.com/Psycomy/oxidized-proxmox-lxc",
-            "tengoping.com": "https://github.com/Psycomy/tengoping.com"}
+            "oxidized-proxmox-lxc": "https://github.com/Psycomy/oxidized-proxmox-lxc"}
 
 
 def check_projects(html: str, css: str, page: Page) -> list[str]:
@@ -286,6 +285,14 @@ def check_projects(html: str, css: str, page: Page) -> list[str]:
             fails.append(f"{name}: falta el enlace a GitHub")
         if "<img" not in art and 'class="terminal"' not in art:
             fails.append(f"{name}: falta una captura o salida real")
+        if 'class="flow"' not in art:
+            fails.append(f"{name}: falta el esquema de cómo funciona")
+    stat = re.search(r'Herramientas open source propias</dt><dd class="stat-value">(\d+)<', html)
+    if not stat or int(stat.group(1)) != len(projects):
+        fails.append("el contador de herramientas open source no cuadra con los proyectos")
+    blog = re.search(r'<section[^>]*id="blog".*?</section>', html, re.S)
+    if not blog or 'href="https://github.com/Psycomy/tengoping.com"' not in blog.group(0):
+        fails.append("tengoping.com debe presentarse en la sección del blog, con su repositorio")
     return fails
 
 
@@ -341,7 +348,9 @@ def check_skills_tiers(html: str, css: str, page: Page) -> list[str]:
         lab = cls.endswith("--lab")
         if lab != ("(laboratorio)" in body):
             fails.append(f"la etiqueta {name} no anuncia su nivel a los lectores de pantalla")
-        if name in ("Podman", "Azure", "AWS") and not lab:
+        if name in ("Azure", "AWS", "n8n"):
+            fails.append(f"{name} va en la línea de laboratorio, no en una tarjeta")
+        if name == "Podman" and not lab:
             fails.append(f"{name} debe ir marcado como laboratorio")
         if name in ("Docker", "Grafana", "Ubiquiti", "VMware vSphere", "Zabbix", "Proxmox VE") and lab:
             fails.append(f"{name} es de producción")
@@ -351,6 +360,9 @@ def check_skills_tiers(html: str, css: str, page: Page) -> list[str]:
             fails.append(f"la tarjeta {re.sub(r'<[^>]+>', '', card)} no tiene icono decorativo")
         elif f'<symbol id="{icon.group(1)}"' not in html:
             fails.append(f"el icono #{icon.group(1)} no existe en el sprite")
+    lab_line = re.search(r'<p class="skills-lab">(.*?)</p>', html, re.S)
+    if not lab_line or not all(t in lab_line.group(1) for t in ("Azure", "AWS", "n8n")):
+        fails.append("falta la línea «También en laboratorio» con Azure, AWS y n8n")
     if ".sr-only" not in css:
         fails.append("falta la clase .sr-only")
     return fails

@@ -400,7 +400,7 @@ code {
 .terminal code { font-size: inherit; }
 .terminal pre:focus-visible { outline-color: var(--accent); }
 
-/* Diagrama de flujo de MikroBlockList */
+/* Diagramas de flujo de los proyectos */
 .flow {
   padding: var(--s-4);
   border-radius: 8px;
@@ -458,6 +458,21 @@ code {
   color: #fff;
 }
 .flow-node--end small { color: #fff; }
+
+/* Blog técnico */
+.blog-feature {
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.blog-lead { margin-top: var(--s-3); color: var(--muted); line-height: 1.65; text-wrap: pretty; }
+.blog-feature .project-links { margin-top: var(--s-3); }
+.articles-title {
+  margin: var(--s-5) 0 var(--s-2);
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
 
 /* Artículos */
 .articles { border-top: 1px solid var(--border); }
@@ -657,7 +672,16 @@ code {
   background: transparent;
   color: var(--muted);
 }
-.skills-lang { margin-top: var(--s-4); color: var(--muted); }
+.skills-lab {
+  margin-top: var(--s-4);
+  padding: var(--s-2) var(--s-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.skills-lab strong { color: var(--text); font-weight: 600; }
+.skills-lang { margin-top: var(--s-3); color: var(--muted); }
 .skills-lang strong { color: var(--text); font-weight: 600; }
 
 /* Certificaciones */
