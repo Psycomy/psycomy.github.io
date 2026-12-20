@@ -67,71 +67,14 @@
     });
   }
 
-  /* Menú móvil: en móvil la cabecera no es fija, así que al perderla de vista aparece abajo una
-     píldora con la sección actual. Al tocarla sube una hoja con todas las secciones.
-     Fuera de móvil el CSS no la muestra. */
-  (function () {
-    var header = document.querySelector(".site-header");
-    var nav = header && header.querySelector("nav");
-    var list = nav && nav.querySelector(".nav");
-    if (!list || !("IntersectionObserver" in window)) return;
-    var label = nav.getAttribute("aria-label") || "";
-    var svg = function (d) {
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
-    };
-
-    var pill = document.createElement("button");
-    pill.type = "button";
-    pill.className = "nav-pill";
-    pill.setAttribute("aria-expanded", "false");
-    pill.setAttribute("aria-controls", "nav-sheet");
-    pill.innerHTML = svg("M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01") + "<span></span>" + svg("m18 15-6-6-6 6");
-    var pillText = pill.querySelector("span");
-
-    var backdrop = document.createElement("div");
-    backdrop.className = "nav-sheet-backdrop";
-    var sheet = document.createElement("nav");
-    sheet.className = "nav-sheet";
-    sheet.id = "nav-sheet";
-    sheet.setAttribute("aria-label", label);
-    var copy = list.cloneNode(true);
-    copy.className = "";
-    sheet.appendChild(copy);
-    document.body.appendChild(pill);
-    document.body.appendChild(backdrop);
-    document.body.appendChild(sheet);
-
-    var navLinks = Array.prototype.slice.call(list.querySelectorAll("a"));
-    var sheetLinks = Array.prototype.slice.call(copy.querySelectorAll("a"));
-    var sync = function () {
-      var active = list.querySelector("a.is-active");
-      pillText.textContent = active ? active.textContent : label;
-      sheetLinks.forEach(function (a, i) {
-        a.classList.toggle("is-active", navLinks[i] === active);
-        if (navLinks[i] === active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-      });
-    };
-    new MutationObserver(sync).observe(list, { subtree: true, attributes: true, attributeFilter: ["class"] });
-    sync();
-
-    var setOpen = function (open) {
-      root.classList.toggle("nav-sheet-open", open);
-      pill.setAttribute("aria-expanded", String(open));
-      if (open) (copy.querySelector("a.is-active") || sheetLinks[0]).focus({ preventScroll: true });
-    };
-    pill.addEventListener("click", function () { setOpen(true); });
-    backdrop.addEventListener("click", function () { setOpen(false); });
-    sheetLinks.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && root.classList.contains("nav-sheet-open")) { setOpen(false); pill.focus(); }
-    });
-
-    new IntersectionObserver(function (entries) {
-      var away = !entries[0].isIntersecting;
-      root.classList.toggle("nav-pill-on", away);
-      if (!away) setOpen(false);
-    }, { rootMargin: "40px 0px 0px 0px" }).observe(header);
-  })();
+  /* Cabecera fija: al saltar a una sección, el título queda justo debajo de ella. Su altura cambia
+     con el ancho (en móvil el menú puede ocupar dos filas), así que se mide. */
+  var siteHeader = document.querySelector(".site-header");
+  if (siteHeader && "ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      root.style.setProperty("--header-offset", siteHeader.offsetHeight + 16 + "px");
+    }).observe(siteHeader);
+  }
 
   /* Terminal: una línea por elemento y marcas en color (también sin animación) */
   var terms = Array.prototype.slice.call(document.querySelectorAll(".terminal"));
