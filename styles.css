@@ -991,7 +991,7 @@ code {
     mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .site-header nav::-webkit-scrollbar { display: none; }
-  .nav { flex-wrap: nowrap; gap: var(--s-4); padding-right: 28px; }
+  .nav { flex-wrap: nowrap; width: max-content; gap: var(--s-4); padding-right: 28px; }
   .nav a { white-space: nowrap; }
   html { scroll-padding-top: 110px; }
 }
