@@ -1,0 +1,5 @@
+.superpowers/
+documentos/
+docs/
+tests/__pycache__/
+.claude/

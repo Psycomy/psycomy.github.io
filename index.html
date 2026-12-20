@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antonio Jesús Pérez Ortega · Administrador de Sistemas y Redes</title>
+  <meta name="description" content="Administrador de Sistemas y Redes especializado en Linux, virtualización y monitorización en entornos de producción. Proyectos, experiencia y artículos técnicos.">
+  <meta name="author" content="Antonio Jesús Pérez Ortega">
+  <meta name="theme-color" content="#fafaf9">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Antonio Jesús Pérez Ortega · Administrador de Sistemas y Redes">
+  <meta property="og:description" content="Linux, virtualización y monitorización en entornos de producción. Proyectos, experiencia y artículos técnicos.">
+  <meta property="og:url" content="https://psycomy.github.io/">
+  <meta property="og:image" content="https://psycomy.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://psycomy.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="#inicio" aria-label="Inicio">Antonio J. Pérez</a>
+      <nav aria-label="Secciones">
+        <ul class="nav">
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+      <p class="hero-name">Antonio Jesús Pérez Ortega</p>
+      <h1 class="hero-title" id="hero-title">Mantengo la infraestructura en pie antes de que falle.</h1>
+      <p class="hero-lead">Administrador de Sistemas y Redes. Trabajo con Linux, virtualización y monitorización en entornos de producción de operadores de telecomunicaciones, con una base previa en ciberseguridad.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/antoniojesusperezortega" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Contactar por LinkedIn
+        </a>
+        <a class="btn-secondary" href="https://github.com/Psycomy" target="_blank" rel="noopener">Ver GitHub</a>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt class="stat-label">Años en sistemas y redes</dt><dd class="stat-value">4+</dd></div>
+        <div class="stat"><dt class="stat-label">Certificaciones</dt><dd class="stat-value">9</dd></div>
+        <div class="stat"><dt class="stat-label">Artículos técnicos publicados</dt><dd class="stat-value">59+</dd></div>
+        <div class="stat"><dt class="stat-label">Herramientas open source propias</dt><dd class="stat-value">2</dd></div>
+      </dl>
+    </section>
+
+    <section class="section wrap" id="proyectos" aria-labelledby="proyectos-title">
+      <header class="section-head">
+        <h2 class="section-title" id="proyectos-title">Proyectos</h2>
+        <p class="section-intro">Herramientas que he diseñado y mantengo en abierto.</p>
+      </header>
+
+      <div class="section-body">
+        <article class="card card--featured">
+          <div class="card-main">
+            <h3 class="card-title">MikroBlockList</h3>
+            <p>Lista diaria de direcciones IP maliciosas, atacantes y servidores de control de botnets, que se carga sola en el firewall de routers MikroTik con RouterOS v7.</p>
+            <p>Un flujo de GitHub Actions descarga los feeds de amenazas, descarta rangos privados y de CDN, agrega redes y solo publica la lista si supera los controles de seguridad: tamaño mínimo y máximo, variación respecto al día anterior y fuentes obligatorias. Las pruebas de extremo a extremo se ejecutan contra RouterOS real.</p>
+            <ul class="card-tags" aria-label="Tecnologías">
+              <li>Python</li><li>GitHub Actions</li><li>RouterOS v7</li><li>IPv4 / IPv6</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://psycomy.github.io/MikroBlockList/" target="_blank" rel="noopener">¿Está mi IP listada?</a>
+              <a href="https://github.com/Psycomy/MikroBlockList" target="_blank" rel="noopener">Código en GitHub</a>
+            </p>
+          </div>
+          <figure class="flow" aria-label="Cómo funciona MikroBlockList">
+            <ol class="flow-steps">
+              <li><span class="flow-node">Feeds públicos de amenazas</span></li>
+              <li><span class="flow-node">GitHub Action diaria<small>filtra, agrega y valida</small></span></li>
+              <li><span class="flow-node">Rama <code>lists</code><small>full y lite, IPv4 e IPv6</small></span></li>
+              <li><span class="flow-node flow-node--end">Firewall raw de RouterOS<small>descarga por HTTPS una vez al día</small></span></li>
+            </ol>
+          </figure>
+        </article>
+
+        <div class="cards">
+          <article class="card">
+            <h3 class="card-title">oxidized-proxmox-lxc</h3>
+            <p>Instalador de Oxidized para un contenedor LXC de Proxmox que guarda automáticamente la configuración de routers, switches y firewalls. Cada cambio queda como un commit en Git, con avisos por Telegram, acceso web por HTTPS y menús en español e inglés.</p>
+            <ul class="card-tags" aria-label="Tecnologías">
+              <li>Bash</li><li>Proxmox LXC</li><li>Oxidized</li><li>nginx</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/Psycomy/oxidized-proxmox-lxc" target="_blank" rel="noopener">Código en GitHub</a>
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">tengoping.com</h3>
+            <p>Mi blog técnico de Linux, redes, seguridad y self-hosting, con más de 59 guías prácticas probadas en producción y en mi homelab. Lo diseño, escribo y mantengo yo, con Alois como colaborador.</p>
+            <ul class="card-tags" aria-label="Tecnologías">
+              <li>Astro</li><li>MDX</li><li>Cloudflare</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://tengoping.com" target="_blank" rel="noopener">Leer el blog</a>
+              <a href="https://github.com/Psycomy/tengoping.com" target="_blank" rel="noopener">Código en GitHub</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="blog" aria-labelledby="blog-title">
+      <header class="section-head">
+        <h2 class="section-title" id="blog-title">Del blog</h2>
+        <p class="section-intro">Una selección de lo que escribo en <a href="https://tengoping.com" target="_blank" rel="noopener">tengoping.com</a>.</p>
+      </header>
+      <ul class="section-body articles">
+        <li class="article-item">
+          <a href="https://tengoping.com/blog/mikroblocklist-blocklist-mikrotik-routeros/" target="_blank" rel="noopener">MikroBlockList: blocklist diaria para MikroTik</a>
+          <span class="article-meta">Seguridad</span>
+        </li>
+        <li class="article-item">
+          <a href="https://tengoping.com/blog/introduccion-contenedores-podman-linux/" target="_blank" rel="noopener">Introducción a contenedores con Podman en Linux</a>
+          <span class="article-meta">Contenedores</span>
+        </li>
+        <li class="article-item">
+          <a href="https://tengoping.com/blog/proxmox-ve-helper-scripts-guia-buenas-practicas/" target="_blank" rel="noopener">Proxmox VE Helper-Scripts: guía y buenas prácticas</a>
+          <span class="article-meta">Virtualización</span>
+        </li>
+        <li class="article-item">
+          <a href="https://tengoping.com/blog/nmap-auditar-red-puertos-servicios/" target="_blank" rel="noopener">nmap: audita puertos y servicios de tu red</a>
+          <span class="article-meta">Redes</span>
+        </li>
+        <li class="article-item">
+          <a href="https://tengoping.com/blog/selinux-contextos-modos-depuracion/" target="_blank" rel="noopener">SELinux: contextos, modos y depuración</a>
+          <span class="article-meta">Seguridad</span>
+        </li>
+        <li class="article-item">
+          <a href="https://tengoping.com/blog/auditd-auditoria-eventos-sistema-linux/" target="_blank" rel="noopener">auditd: audita el sistema en Linux</a>
+          <span class="article-meta">Seguridad</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="experiencia" aria-labelledby="experiencia-title">
+      <header class="section-head">
+        <h2 class="section-title" id="experiencia-title">Experiencia</h2>
+      </header>
+      <div class="section-body">
+        <ol class="timeline">
+          <li class="timeline-item">
+            <p class="timeline-when"><time datetime="2026">2026</time> – actualidad</p>
+            <h3 class="timeline-role">Técnico de Plataforma Base</h3>
+            <p class="timeline-org">Avatel Telecom</p>
+            <ul>
+              <li>Administro servidores Oracle Linux y Red Hat en producción corporativa.</li>
+              <li>Gestiono la infraestructura virtualizada con VMware vSphere y el almacenamiento con LVM.</li>
+              <li>Aplico parches y cambios de configuración en sistemas críticos y resuelvo incidencias de plataforma.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-when"><time datetime="2023">2023</time> – <time datetime="2026">2026</time></p>
+            <h3 class="timeline-role">Técnico NOC</h3>
+            <p class="timeline-org">Wiber</p>
+            <ul>
+              <li>Administré la virtualización con Proxmox (LXC y KVM) y equipos de red Cisco, MikroTik y Huawei: routing, VLANs y troubleshooting en red de operador.</li>
+              <li>Diseñé e implanté el sistema de monitorización con Zabbix y Grafana para infraestructura, servicios y dispositivos SNMP.</li>
+              <li>Automaticé tareas con Python y Bash, desplegué servicios con Docker y apliqué hardening y gestión de accesos.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-when"><time datetime="2022">2022</time> – <time datetime="2023">2023</time></p>
+            <h3 class="timeline-role">Consultor de ciberseguridad</h3>
+            <p class="timeline-org">KPMG</p>
+            <ul>
+              <li>Elaboré planes directores de ciberseguridad según el NIST Cybersecurity Framework y planes de continuidad de negocio.</li>
+              <li>Diseñé e impartí workshops técnicos de Microsoft Sentinel para equipos de cliente.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-when"><time datetime="2022">2022</time></p>
+            <h3 class="timeline-role">Analista SOC</h3>
+            <p class="timeline-org">EY</p>
+            <ul>
+              <li>Monitoricé y analicé alertas en IBM QRadar y Microsoft Sentinel, gestioné incidentes en TheHive e investigué casos de phishing.</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="timeline-note">Antes, 10 años en gestión de transporte y logística.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="habilidades" aria-labelledby="habilidades-title">
+      <header class="section-head">
+        <h2 class="section-title" id="habilidades-title">Habilidades</h2>
+      </header>
+      <dl class="section-body skills">
+        <div class="skill-group"><dt>Sistemas</dt><dd>Linux: Ubuntu, Debian, Oracle Linux y Red Hat</dd></div>
+        <div class="skill-group"><dt>Redes</dt><dd>TCP/IP, VLANs y routing con Cisco, MikroTik, Huawei y Ubiquiti</dd></div>
+        <div class="skill-group"><dt>Virtualización</dt><dd>Proxmox (LXC y KVM) y VMware vSphere</dd></div>
+        <div class="skill-group"><dt>Monitorización</dt><dd>Zabbix, Grafana y SNMP</dd></div>
+        <div class="skill-group"><dt>Seguridad</dt><dd>Hardening, gestión de vulnerabilidades y análisis de alertas</dd></div>
+        <div class="skill-group"><dt>Contenedores</dt><dd>Docker y Podman</dd></div>
+        <div class="skill-group"><dt>Cloud</dt><dd>Azure y AWS</dd></div>
+        <div class="skill-group"><dt>Scripting</dt><dd>Bash y Python</dd></div>
+        <div class="skill-group"><dt>IA aplicada</dt><dd>Claude Code, n8n e IA local</dd></div>
+        <div class="skill-group"><dt>Idiomas</dt><dd>Español nativo e inglés B1</dd></div>
+      </dl>
+    </section>
+
+    <section class="section wrap" id="certificaciones" aria-labelledby="certificaciones-title">
+      <header class="section-head">
+        <h2 class="section-title" id="certificaciones-title">Certificaciones</h2>
+      </header>
+      <div class="section-body">
+        <ul class="certs">
+          <li class="cert"><span class="cert-name">MTCRE</span><span class="cert-meta">MikroTik, 2026</span></li>
+          <li class="cert"><span class="cert-name">MTCTCE</span><span class="cert-meta">MikroTik, 2026</span></li>
+          <li class="cert"><span class="cert-name">MTCNA</span><span class="cert-meta">MikroTik, 2025</span></li>
+          <li class="cert"><span class="cert-name">AZ-900</span><span class="cert-meta">Microsoft, 2024</span></li>
+          <li class="cert"><span class="cert-name">AWS Cloud Practitioner</span><span class="cert-meta">Amazon, 2024</span></li>
+          <li class="cert"><span class="cert-name">CCNAv7 Enterprise</span><span class="cert-meta">Cisco, 2022</span></li>
+          <li class="cert"><span class="cert-name">CCNAv7 Switching</span><span class="cert-meta">Cisco, 2022</span></li>
+          <li class="cert"><span class="cert-name">Hacking Ético</span><span class="cert-meta">Comunix, 2022</span></li>
+          <li class="cert"><span class="cert-name">LPIC-1</span><span class="cert-meta">LPI, 2021</span></li>
+        </ul>
+        <div class="education">
+          <h3>Formación</h3>
+          <p><strong>CFGS Administración de Sistemas Informáticos en Red</strong>, I.E.S. Francisco Javier de Burgos, 2020–2022. Matrícula de Honor.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <div class="wrap footer-inner">
+      <div>
+        <h2 class="footer-title">¿Hablamos?</h2>
+        <p class="footer-text">La forma más rápida de contactarme es por LinkedIn.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/antoniojesusperezortega" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Psycomy" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://tengoping.com" target="_blank" rel="noopener">tengoping.com</a></li>
+      </ul>
+    </div>
+    <p class="wrap footer-legal">© 2026 Antonio Jesús Pérez Ortega. Motril, Granada.</p>
+  </footer>
+</body>
+</html>
