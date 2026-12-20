@@ -219,8 +219,9 @@ PAIRS: list[tuple[str, str]] = [
     # Certificaciones
     ('use href="#sec-award"/></svg>Certificaciones', 'use href="#sec-award"/></svg>Certifications'),
     ("<h3>Formación</h3>", "<h3>Education</h3>"),
-    ("<strong>CFGS Administración de Sistemas Informáticos en Red</strong>, I.E.S. Francisco Javier de Burgos, 2020–2022. Matrícula de Honor.",
-     "<strong>Higher Vocational Diploma in Network Systems Administration</strong> (CFGS ASIR), I.E.S. Francisco Javier de Burgos, 2020–2022. Graduated with Honours (Matrícula de Honor)."),
+    ('<p class="edu-title">CFGS Administración de Sistemas Informáticos en Red</p>',
+     '<p class="edu-title">Higher Vocational Diploma in Network Systems Administration (CFGS ASIR)</p>'),
+    ("<p>Matrícula de Honor</p>", "<p>Graduated with Honours (Matrícula de Honor)</p>"),
 
     # Blog
     ('use href="#sec-file"/></svg>Blog técnico', 'use href="#sec-file"/></svg>Technical blog'),

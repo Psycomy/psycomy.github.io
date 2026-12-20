@@ -848,7 +848,8 @@ code {
   margin-bottom: 2px;
 }
 .education p { color: var(--muted); }
-.education strong { color: var(--text); font-weight: 600; }
+.education .edu-title { color: var(--text); font-weight: 600; }
+.education p + p { margin-top: 2px; }
 
 /* Pie: tarjeta de contacto oscura, tipo panel de terminal, y barra final clara */
 .site-footer {
