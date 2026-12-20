@@ -1,0 +1,3 @@
+# Artículos del blog que no se muestran en la web (una URL por línea).
+# Fuera de tema para un perfil de sistemas y redes:
+https://tengoping.com/blog/resucitar-ipad-mini-2012-jailbreak-ios9/

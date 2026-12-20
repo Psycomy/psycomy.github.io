@@ -137,8 +137,8 @@ def check_meta(html: str, css: str, page: Page) -> list[str]:
                        ("property", "og:description"), ("property", "og:image")):
         if not _meta(page, key, value):
             fails.append(f"falta meta {value}")
-    if _meta(page, "property", "og:url") != "https://psycomy.github.io/":
-        fails.append("og:url debe ser https://psycomy.github.io/")
+    if _meta(page, "property", "og:url") != "https://antoniojperez.tengoping.com/":
+        fails.append("og:url debe ser https://antoniojperez.tengoping.com/")
     return fails
 
 
@@ -156,8 +156,16 @@ def check_content(html: str, css: str, page: Page) -> list[str]:
 def check_articles(html: str, css: str, page: Page) -> list[str]:
     hrefs = {a.get("href") for a in page.find("a")}
     blog_posts = {h for h in hrefs if h and h.startswith("https://tengoping.com/blog/")}
-    fails = [f"falta el artículo {u}" for u in ARTICLES if u not in blog_posts]
-    fails += [f"artículo no previsto {u}" for u in sorted(blog_posts - set(ARTICLES))]
+    # La lista la genera tools/update_from_rss.py a partir del RSS del blog.
+    fails = []
+    if not 4 <= len(blog_posts) <= 8:
+        fails.append(f"se esperaban entre 4 y 8 artículos del blog (hay {len(blog_posts)})")
+    if "<!-- rss:articles:start -->" not in html or "<!-- rss:articles:end -->" not in html:
+        fails.append("faltan los marcadores rss:articles para la actualización automática")
+    exclude = ROOT / "tools" / "rss_exclude.txt"
+    if exclude.exists():
+        skip = {l.strip() for l in exclude.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
+        fails += [f"artículo excluido en la web: {u}" for u in sorted(blog_posts & skip)]
     return fails
 
 
@@ -423,10 +431,30 @@ def check_section_icons(html: str, css: str, page: Page) -> list[str]:
     return fails
 
 
+def check_english(html: str, css: str, page: Page) -> list[str]:
+    """La versión en inglés existe, está al día con index.html y ambas se enlazan con hreflang."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_en  # noqa: E402
+    fails = []
+    en = ROOT / "en" / "index.html"
+    try:
+        expected = build_en.build(html)
+    except SystemExit as exc:
+        return [f"build_en: {exc}"]
+    if not en.exists() or en.read_text(encoding="utf-8") != expected:
+        fails.append("en/index.html no está al día: ejecuta python tools/build_en.py")
+    for lang in ("es", "en", "x-default"):
+        if f'hreflang="{lang}"' not in html:
+            fails.append(f"falta <link rel=alternate hreflang={lang}>")
+    if 'href="en/"' not in html:
+        fails.append("falta el selector de idioma hacia en/")
+    return fails
+
+
 CHECKS = [check_section_icons, check_footer_icons, check_certs, check_experience_detail, check_projects, check_images,
           check_seo_files, check_skills_tiers, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
           check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast,
-          check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon]
+          check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon, check_english]
 
 
 def main() -> int:

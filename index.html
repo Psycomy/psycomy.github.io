@@ -7,19 +7,23 @@
   <meta name="description" content="Administrador de Sistemas y Redes: Linux, Proxmox y VMware, redes de operador y monitorización con Zabbix y SNMP en producción. Experiencia, proyectos open source y artículos técnicos.">
   <meta name="author" content="Antonio J. Pérez">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#fafaf9">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Antonio J. Pérez">
   <meta property="og:title" content="Antonio J. Pérez · Administrador de Sistemas y Redes">
   <meta property="og:description" content="Linux, virtualización, redes de operador y monitorización con Zabbix en producción. Experiencia, proyectos open source y artículos técnicos.">
-  <meta property="og:url" content="https://psycomy.github.io/">
-  <meta property="og:image" content="https://psycomy.github.io/og.png">
+  <meta property="og:url" content="https://antoniojperez.tengoping.com/">
+  <meta property="og:image" content="https://antoniojperez.tengoping.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Antonio J. Pérez, Administrador de Sistemas y Redes">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://psycomy.github.io/">
+  <link rel="canonical" href="https://antoniojperez.tengoping.com/">
+  <link rel="alternate" hreflang="es" href="https://antoniojperez.tengoping.com/">
+  <link rel="alternate" hreflang="en" href="https://antoniojperez.tengoping.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://antoniojperez.tengoping.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -30,7 +34,7 @@
     "@type": "Person",
     "name": "Antonio J. Pérez",
     "jobTitle": "Administrador de Sistemas y Redes",
-    "url": "https://psycomy.github.io/",
+    "url": "https://antoniojperez.tengoping.com/",
     "worksFor": { "@type": "Organization", "name": "Avatel Telecom" },
     "alumniOf": { "@type": "EducationalOrganization", "name": "I.E.S. Francisco Javier de Burgos" },
     "knowsAbout": ["Linux", "Proxmox", "VMware vSphere", "Zabbix", "SNMP", "MikroTik", "Redes de operador", "Bash", "Python"],
@@ -89,7 +93,10 @@
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
-      <a class="header-cta" href="https://www.linkedin.com/in/antoniojesusperezortega" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <div class="header-actions">
+        <p class="lang-switch" aria-label="Idioma"><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" title="English version">EN</a></p>
+        <a class="header-cta" href="https://www.linkedin.com/in/antoniojesusperezortega" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      </div>
     </div>
   </header>
 
@@ -116,7 +123,7 @@
       <dl class="stats">
         <div class="stat"><dt class="stat-label">Años en sistemas y redes</dt><dd class="stat-value">4+</dd></div>
         <div class="stat"><dt class="stat-label">Certificaciones</dt><dd class="stat-value">8</dd></div>
-        <div class="stat"><dt class="stat-label">Artículos técnicos publicados</dt><dd class="stat-value">50+</dd></div>
+        <div class="stat"><dt class="stat-label">Artículos técnicos publicados</dt><dd class="stat-value"><span data-rss="count">50</span>+</dd></div>
         <div class="stat"><dt class="stat-label">Herramientas open source propias</dt><dd class="stat-value">2</dd></div>
       </dl>
     </section>
@@ -401,7 +408,7 @@
           <figure class="shot">
             <div class="shot-frame"><img src="img/tengoping.webp" width="1185" height="388" loading="lazy" decoding="async" alt="Captura de la portada de tengoping.com: «Blog técnico de sysadmin y redes, en español», con el número de artículos y categorías"></div>
           </figure>
-          <p class="blog-lead">Más de 50 guías prácticas, probadas en producción y en mi homelab, que se pueden seguir paso a paso. El sitio también lo diseño y mantengo yo: estático con Astro y MDX, búsqueda con Pagefind, cabeceras de seguridad y despliegue automático en Cloudflare Pages.</p>
+          <p class="blog-lead">Más de <span data-rss="count">50</span> guías prácticas, probadas en producción y en mi homelab, que se pueden seguir paso a paso. El sitio también lo diseño y mantengo yo: estático con Astro y MDX, búsqueda con Pagefind, cabeceras de seguridad y despliegue automático en Cloudflare Pages.</p>
           <ul class="card-tags" aria-label="Tecnologías del blog">
             <li>Astro</li><li>MDX</li><li>Pagefind</li><li>Cloudflare Pages</li>
           </ul>
@@ -410,32 +417,34 @@
             <a class="btn-secondary btn-sm" href="https://github.com/Psycomy/tengoping.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Código en GitHub</a>
           </p>
         </div>
-        <h3 class="articles-title">Artículos destacados</h3>
+        <h3 class="articles-title">Últimos artículos</h3>
         <ul class="articles">
-          <li class="article-item">
-            <a href="https://tengoping.com/blog/mikroblocklist-blocklist-mikrotik-routeros/" target="_blank" rel="noopener">MikroBlockList: blocklist diaria para MikroTik</a>
-            <span class="article-meta">Seguridad</span>
-          </li>
-          <li class="article-item">
-            <a href="https://tengoping.com/blog/introduccion-contenedores-podman-linux/" target="_blank" rel="noopener">Introducción a contenedores con Podman en Linux</a>
-            <span class="article-meta">Contenedores</span>
-          </li>
-          <li class="article-item">
-            <a href="https://tengoping.com/blog/proxmox-ve-helper-scripts-guia-buenas-practicas/" target="_blank" rel="noopener">Proxmox VE Helper-Scripts: guía y buenas prácticas</a>
-            <span class="article-meta">Virtualización</span>
-          </li>
+          <!-- rss:articles:start -->
           <li class="article-item">
             <a href="https://tengoping.com/blog/nmap-auditar-red-puertos-servicios/" target="_blank" rel="noopener">nmap: audita puertos y servicios de tu red</a>
-            <span class="article-meta">Redes</span>
+            <span class="article-meta"><time datetime="2026-12">dic. 2026</time></span>
+          </li>
+          <li class="article-item">
+            <a href="https://tengoping.com/blog/mikroblocklist-blocklist-mikrotik-routeros/" target="_blank" rel="noopener">MikroBlockList: blocklist diaria para MikroTik</a>
+            <span class="article-meta"><time datetime="2026-11">nov. 2026</time></span>
           </li>
           <li class="article-item">
             <a href="https://tengoping.com/blog/selinux-contextos-modos-depuracion/" target="_blank" rel="noopener">SELinux: contextos, modos y depuración</a>
-            <span class="article-meta">Seguridad</span>
+            <span class="article-meta"><time datetime="2026-09">sept. 2026</time></span>
           </li>
           <li class="article-item">
-            <a href="https://tengoping.com/blog/auditd-auditoria-eventos-sistema-linux/" target="_blank" rel="noopener">auditd: audita el sistema en Linux</a>
-            <span class="article-meta">Seguridad</span>
+            <a href="https://tengoping.com/blog/tailscale-vpn-mesh-sin-abrir-puertos/" target="_blank" rel="noopener">Tailscale: VPN mesh sin abrir puertos</a>
+            <span class="article-meta"><time datetime="2026-09">sept. 2026</time></span>
           </li>
+          <li class="article-item">
+            <a href="https://tengoping.com/blog/immich-galeria-fotos-autoalojada/" target="_blank" rel="noopener">Immich: tu galería de fotos autoalojada</a>
+            <span class="article-meta"><time datetime="2026-08">ago. 2026</time></span>
+          </li>
+          <li class="article-item">
+            <a href="https://tengoping.com/blog/caddy-proxy-inverso-https-automatico/" target="_blank" rel="noopener">Caddy: proxy inverso con HTTPS automático</a>
+            <span class="article-meta"><time datetime="2026-08">ago. 2026</time></span>
+          </li>
+          <!-- rss:articles:end -->
         </ul>
       </div>
     </section>

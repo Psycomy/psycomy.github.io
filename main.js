@@ -3,6 +3,12 @@
 (function () {
   "use strict";
 
+  /* La web se mudó: quien llegue por la dirección antigua va a la nueva, misma página. */
+  if (location.hostname === "psycomy.github.io") {
+    location.replace("https://antoniojperez.tengoping.com" + location.pathname + location.search + location.hash);
+    return;
+  }
+
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
