@@ -64,7 +64,7 @@ PAIRS: list[tuple[str, str]] = [
     ("En 2020 di el salto a IT con el ciclo superior de Administración de Sistemas Informáticos en Red. Empecé en ciberseguridad, como analista en el SOC de EY y como consultor en KPMG, elaborando planes directores según el NIST Cybersecurity Framework.",
      "In 2020 I moved into IT with a Higher Vocational Diploma in Network Systems Administration. I began in cybersecurity, as an analyst in EY's SOC and as a consultant at KPMG, building cybersecurity roadmaps based on the NIST Cybersecurity Framework."),
     ("Desde 2023 trabajo en sistemas y redes de operador: primero en el NOC de Wiber, donde implanté la monitorización desde cero, y, tras la adquisición por Avatel Telecom, en Plataforma Base. Quiero seguir creciendo como administrador de sistemas en Linux, virtualización, redes, automatización y alta disponibilidad.",
-     "Since 2023 I have worked on carrier systems and networks: first in Wiber's NOC, where I built monitoring from scratch, and, after the acquisition by Avatel Telecom, in the Core Platform team. I want to keep growing as a systems administrator, with a focus on Linux, virtualisation, networking, automation and high availability."),
+     "Since 2023 I have worked on carrier systems and networks: first in Wiber's NOC, where I built monitoring from scratch, and, after the acquisition by Avatel Telecom, as a systems administrator on the corporate platform. I want to keep growing in this role, with a focus on Linux, virtualisation, networking, automation and high availability."),
 
     # Experiencia
     ('use href="#sec-briefcase"/></svg>Experiencia', 'use href="#sec-briefcase"/></svg>Experience'),
@@ -78,7 +78,7 @@ PAIRS: list[tuple[str, str]] = [
     (">may. 2022<", ">May 2022<"),
     (">may. 2010<", ">May 2010<"),
     (">jun. 2019<", ">Jun 2019<"),
-    ("Técnico de Plataforma Base", "Core Platform Technician"),
+    ("Técnico de Plataforma Base", "Systems Administrator"),
     ("Me incorporé tras la adquisición de Wiber por Avatel Telecom. Administro la plataforma de sistemas corporativa en producción.",
      "I joined after Avatel Telecom acquired Wiber. I run the corporate systems platform in production."),
     ("Administro y mantengo servidores Linux (Oracle Linux y Red Hat) en el entorno de producción corporativo.",
