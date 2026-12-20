@@ -221,7 +221,7 @@ PAIRS: list[tuple[str, str]] = [
     ("<h3>Formación</h3>", "<h3>Education</h3>"),
     ('<p class="edu-title">CFGS Administración de Sistemas Informáticos en Red</p>',
      '<p class="edu-title">Higher Vocational Diploma in Network Systems Administration (CFGS ASIR)</p>'),
-    ("<p>Matrícula de Honor</p>", "<p>Graduated with Honours (Matrícula de Honor)</p>"),
+    ('aria-hidden="true"><use href="#i-award"/></svg>Matrícula de Honor</p>', 'aria-hidden="true"><use href="#i-award"/></svg>Graduated with Honours (Matrícula de Honor)</p>'),
 
     # Blog
     ('use href="#sec-file"/></svg>Blog técnico', 'use href="#sec-file"/></svg>Technical blog'),

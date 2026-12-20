@@ -850,6 +850,11 @@ code {
 .education p { color: var(--muted); }
 .education .edu-title { color: var(--text); font-weight: 600; }
 .education p + p { margin-top: 2px; }
+.education .edu-honor { display: flex; align-items: center; gap: 6px; color: var(--accent-ink); font-weight: 500; }
+.education .edu-honor .icon {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
 
 /* Pie: tarjeta de contacto oscura, tipo panel de terminal, y barra final clara */
 .site-footer {
