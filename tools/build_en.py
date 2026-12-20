@@ -256,6 +256,8 @@ OPTIONAL = {p[0] for p in PAIRS if 'class="article-meta"' in p[0]}
 PATH_FIXES = [
     ('href="styles.css"', 'href="../styles.css"'),
     ('src="main.js"', 'src="../main.js"'),
+    ('src="theme.js"', 'src="../theme.js"'),
+    ('aria-label="Modo oscuro" title="Modo oscuro"', 'aria-label="Dark mode" title="Dark mode"'),
     ('href="favicon.svg"', 'href="../favicon.svg"'),
     ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
     ('src="img/', 'src="../img/'),

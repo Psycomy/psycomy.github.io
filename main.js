@@ -13,6 +13,24 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Botón de tema (theme.js ya ha aplicado el tema antes de pintar) */
+  var toggle = document.querySelector(".theme-toggle");
+  if (toggle && typeof window.setTheme === "function") {
+    var sync = function () { toggle.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark")); };
+    toggle.hidden = false;
+    sync();
+    toggle.addEventListener("click", function () {
+      /* Un fotograma sin transiciones: todo cambia de color a la vez */
+      root.classList.add("theme-switching");
+      window.setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      sync();
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { root.classList.remove("theme-switching"); });
+      });
+    });
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
   /* Barra de progreso de lectura */
   var bar = document.querySelector(".scroll-progress");
   if (bar) {
