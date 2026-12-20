@@ -47,7 +47,7 @@
   /* Aparición progresiva: solo lo que aún no está en pantalla, para que nada parpadee al cargar. */
   var targets = document.querySelectorAll([
     ".section-head", ".prose", ".timeline-item", ".timeline-more", ".project",
-    ".chips-legend", ".skill-card", ".skills-lab", ".skills-lang", ".cert", ".education",
+    ".chips-legend", ".skill-card", ".skills-extra", ".cert", ".education",
     ".blog-feature", ".articles-title", ".article-item", ".footer-inner"
   ].join(","));
 

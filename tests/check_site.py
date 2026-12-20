@@ -360,7 +360,7 @@ def check_skills_tiers(html: str, css: str, page: Page) -> list[str]:
             fails.append(f"la tarjeta {re.sub(r'<[^>]+>', '', card)} no tiene icono decorativo")
         elif f'<symbol id="{icon.group(1)}"' not in html:
             fails.append(f"el icono #{icon.group(1)} no existe en el sprite")
-    lab_line = re.search(r'<p class="skills-lab">(.*?)</p>', html, re.S)
+    lab_line = re.search(r'<div class="skills-row skills-lab">(.*?)</div>', html, re.S)
     if not lab_line or not all(t in lab_line.group(1) for t in ("Azure", "AWS", "n8n")):
         fails.append("falta la línea «También en laboratorio» con Azure, AWS y n8n")
     if ".sr-only" not in css:
