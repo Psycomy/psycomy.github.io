@@ -3,18 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Página no encontrada · Antonio J. Pérez</title>
+  <title>Página no encontrada · Page not found · Antonio J. Pérez</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
 </head>
 <body>
-  <main class="hero wrap" id="contenido">
-    <p class="hero-name"><code>HTTP 404</code></p>
-    <h1 class="hero-title">Esta página no existe.</h1>
-    <p class="hero-lead">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="/">Volver al inicio</a>
+  <main class="hero hero--404 wrap" id="contenido">
+    <div class="hero-text">
+      <p class="hero-status"><span class="status-dot status-dot--down" aria-hidden="true"></span>HTTP 404</p>
+      <h1 class="hero-title">Esta página no existe.</h1>
+      <p class="hero-title-alt" lang="en">This page does not exist.</p>
+      <p class="hero-lead">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+      <p class="hero-lead hero-lead--alt" lang="en">The link may be mistyped, or the page may have moved.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/">Volver al inicio</a>
+        <a class="btn-secondary" href="/en/" lang="en" hreflang="en">Back to home</a>
+      </div>
     </div>
   </main>
 </body>

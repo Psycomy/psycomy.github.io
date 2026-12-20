@@ -24,6 +24,7 @@ PAIRS: list[tuple[str, str]] = [
     ("Administrador de Sistemas y Redes: Linux, Proxmox y VMware, redes de operador y monitorización con Zabbix y SNMP en producción. Experiencia, proyectos open source y artículos técnicos.",
      "Systems and Network Administrator: Linux, Proxmox and VMware, carrier networks and monitoring with Zabbix and SNMP in production. Experience, open source projects and technical articles."),
     ('content="es_ES"', 'content="en_GB"'),
+    ('tengoping.com/og.png"', 'tengoping.com/og-en.png"'),
     ("Linux, virtualización, redes de operador y monitorización con Zabbix en producción. Experiencia, proyectos open source y artículos técnicos.",
      "Linux, virtualisation, carrier networks and Zabbix monitoring in production. Experience, open source projects and technical articles."),
     ("Antonio J. Pérez, Administrador de Sistemas y Redes", "Antonio J. Pérez, Systems and Network Administrator"),

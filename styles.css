@@ -909,6 +909,19 @@ code {
 .to-top .icon { width: 15px; height: 15px; transition: transform .25s var(--ease-out, ease); }
 .to-top:hover .icon { transform: translateY(-2px); }
 
+/* Página 404 bilingüe */
+.hero--404 { grid-template-columns: minmax(0, 1fr); min-height: 70vh; align-content: center; }
+.hero-title-alt {
+  margin-top: var(--s-2);
+  color: var(--subtle);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.hero-lead--alt { margin-top: var(--s-1); color: var(--subtle); }
+.status-dot.status-dot--down, .status-dot.status-dot--down::after { background: #dc2626; }
+
 /* Modo oscuro: sigue el ajuste del sistema */
 @media (prefers-color-scheme: dark) {
   :root {
