@@ -48,7 +48,7 @@
   var targets = document.querySelectorAll([
     ".section-head", ".prose", ".timeline-item", ".timeline-more", ".project",
     ".chips-legend", ".skill-card", ".skills-extra", ".cert", ".education",
-    ".blog-feature", ".articles-title", ".article-item", ".footer-inner"
+    ".blog-feature", ".articles-title", ".article-item", ".contact-card"
   ].join(","));
 
   var reveal = new IntersectionObserver(function (entries) {
