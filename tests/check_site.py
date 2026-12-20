@@ -466,6 +466,8 @@ def main() -> int:
     css = STYLES.read_text(encoding="utf-8") if STYLES.exists() else ""
     page = Page()
     page.feed(html)
+    if not PRIVATE_PATTERNS_FILE.exists():
+        print("AVISO: no hay archivo de patrones privados; se omite esa comprobación")
     fails = [f for check in CHECKS for f in check(html, css, page)]
     for f in fails:
         print(f"FAIL: {f}")
