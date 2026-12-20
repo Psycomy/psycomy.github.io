@@ -860,7 +860,236 @@ code {
   .nav { gap: 2px 14px; }
 }
 
+/* ── Movimiento ───────────────────────────────────────────────
+   Discreto y lento: entrada del hero, aparición al hacer scroll,
+   respuesta al pasar el ratón y detalles "de sistema funcionando".
+   Todo se desactiva con prefers-reduced-motion (al final). */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Barra de progreso de lectura */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #14b8a6);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Sección activa en el menú */
+.nav a { position: relative; transition: color .2s ease; }
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .3s var(--ease-out);
+}
+.nav a.is-active { color: var(--text); }
+.nav a.is-active::after { transform: scaleX(1); }
+
+/* Hero: fondo con rejilla y un brillo que se desplaza muy despacio */
+main { overflow-x: clip; }
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -60px;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(40% 55% at 78% 30%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 15% 70%, color-mix(in srgb, #14b8a6 7%, transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--border-strong) 45%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, color-mix(in srgb, var(--border-strong) 45%, transparent) 1px, transparent 1px) 0 0 / 40px 40px;
+  background-size: 140% 140%, 140% 140%, 40px 40px, 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 40%, #000 30%, transparent 80%);
+  animation: hero-drift 28s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes hero-drift {
+  from { background-position: 0% 0%, 100% 100%, 0 0, 0 0; }
+  to   { background-position: 30% 20%, 70% 80%, 0 0, 0 0; }
+}
+
+/* Hero: entrada escalonada */
+.hero-text > *,
+.hero-photo,
+.hero .stats {
+  animation: rise .8s var(--ease-out) both;
+}
+.hero-text > :nth-child(1) { animation-delay: .05s; }
+.hero-text > :nth-child(2) { animation-delay: .12s; }
+.hero-text > :nth-child(3) { animation-delay: .2s; }
+.hero-text > :nth-child(4) { animation-delay: .32s; }
+.hero-text > :nth-child(5) { animation-delay: .42s; }
+.hero-photo { animation-name: rise-photo; animation-delay: .25s; animation-duration: 1s; }
+.hero .stats { animation-delay: .55s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes rise-photo {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+}
+
+/* Palabra clave del titular: degradado que cambia de tono muy despacio */
+.hero-key {
+  background: linear-gradient(100deg, var(--accent-ink), var(--accent) 35%, #0d9488 55%, var(--accent-ink));
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: key-shift 9s ease-in-out infinite alternate;
+}
+@keyframes key-shift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* Indicador de estado */
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--s-3);
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+@keyframes ping {
+  0%   { transform: scale(1); opacity: .55; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Aparición al hacer scroll (main.js añade .reveal solo a lo que está fuera de pantalla) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* La línea de la trayectoria se dibuja al llegar a cada puesto */
+.timeline-item.reveal::after {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1s var(--ease-out) calc(var(--reveal-delay, 0ms) + .25s);
+}
+.timeline-item.reveal.is-visible::after { transform: scaleY(1); }
+.timeline-item:first-child::before {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: beacon 2.8s ease-out infinite;
+}
+@keyframes beacon {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* Diagramas de flujo: un pulso recorre las conexiones, como datos en tránsito */
+.flow-steps li:not(:last-child)::after {
+  background:
+    linear-gradient(to bottom, transparent, var(--accent), transparent) 0 -24px / 100% 24px no-repeat,
+    color-mix(in srgb, var(--accent) 35%, transparent);
+  animation: packet 2.6s linear infinite;
+}
+.flow-steps li:nth-child(2)::after { animation-delay: .65s; }
+.flow-steps li:nth-child(3)::after { animation-delay: 1.3s; }
+@keyframes packet {
+  0%   { background-position: 0 -24px, 0 0; }
+  60%, 100% { background-position: 0 calc(100% + 24px), 0 0; }
+}
+
+/* Tarjetas: elevación suave y borde con brillo sutil */
+.project,
+.skill-card,
+.cert,
+.blog-feature {
+  transition:
+    transform .35s var(--ease-out),
+    box-shadow .35s var(--ease-out),
+    border-color .35s ease,
+    opacity .7s var(--ease-out);
+}
+.skill-icon,
+.cert-logo { transition: transform .4s var(--ease-out), fill .3s ease, color .3s ease; }
+.shot-frame {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.shot-frame img { transition: transform .6s var(--ease-out); }
+
+@media (hover: hover) {
+  .project:hover,
+  .skill-card:hover,
+  .cert:hover,
+  .blog-feature:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--accent) 7%, transparent),
+      0 14px 30px -14px rgb(15 118 110 / 0.28);
+  }
+  .skill-card:hover .skill-icon { transform: translateY(-1px) rotate(-6deg); }
+  .cert:hover .cert-logo { fill: var(--text); transform: scale(1.06); }
+  .project:hover .shot-frame img,
+  .blog-feature:hover .shot-frame img { transform: scale(1.03); }
+
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .header-cta:hover { transform: translateY(-1px); }
+}
+
+/* Botones: respuesta al pulsar */
+.btn-primary,
+.btn-secondary,
+.header-cta,
+.footer-links a {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .2s var(--ease-out), box-shadow .2s ease;
+}
+.btn-primary:active,
+.btn-secondary:active,
+.header-cta:active,
+.footer-links a:active { transform: scale(.97); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero-key { background: none; color: var(--accent); }
 }
