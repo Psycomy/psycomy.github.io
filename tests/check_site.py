@@ -286,7 +286,21 @@ def check_certs(html: str, css: str, page: Page) -> list[str]:
     return fails
 
 
-CHECKS = [check_certs, check_experience_compact, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
+def check_footer_icons(html: str, css: str, page: Page) -> list[str]:
+    """Cada botón del pie lleva un icono decorativo delante del texto."""
+    block = re.search(r'<ul class="footer-links">(.*?)</ul>', html, re.S)
+    links = re.findall(r'<a [^>]*>(.*?)</a>', block.group(1), re.S) if block else []
+    fails = []
+    if len(links) != 3:
+        fails.append(f"el pie debe tener 3 botones (hay {len(links)})")
+    for body in links:
+        label = re.sub(r'<[^>]+>', '', body).strip()
+        if not re.search(r'^\s*<svg class="icon"[^>]*aria-hidden="true"', body):
+            fails.append(f"el botón '{label}' del pie no tiene icono")
+    return fails
+
+
+CHECKS = [check_footer_icons, check_certs, check_experience_compact, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
           check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast,
           check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon]
 

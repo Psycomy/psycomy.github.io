@@ -569,6 +569,7 @@ code {
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 42px;
   padding: 0 18px;
   border: 1px solid #44403c;
