@@ -250,6 +250,14 @@ def check_experience_compact(html: str, css: str, page: Page) -> list[str]:
     section = re.search(r'id="experiencia".*?</section>', html, re.S)
     if not section or "linkedin.com/in/antoniojesusperezortega" not in section.group(0):
         fails.append("la sección de experiencia no enlaza a LinkedIn")
+    if section and not re.search(r'class="btn-secondary[^"]*"[^>]*href="https://www\.linkedin\.com/in/antoniojesusperezortega"'
+                                 r'|href="https://www\.linkedin\.com/in/antoniojesusperezortega"[^>]*class="btn-secondary',
+                                 section.group(0)):
+        fails.append("el enlace a LinkedIn de Experiencia debe ser un botón secundario (opción C)")
+    if block and not re.search(r'timeline-item[^"]*muted.*?2010.*?2019.*?logística', block.group(1), re.S):
+        fails.append("la etapa de logística 2010–2019 debe ser el último punto (atenuado) de la línea de tiempo")
+    if "timeline-note" in html:
+        fails.append("sobra la nota suelta bajo la línea de tiempo")
     return fails
 
 

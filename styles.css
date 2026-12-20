@@ -464,16 +464,20 @@ code {
   height: 1px;
   background: var(--subtle);
 }
-.timeline-note,
-.timeline-more {
-  padding-left: var(--s-5);
-  font-size: var(--fs-sm);
-}
-.timeline-note { color: var(--subtle); }
-.timeline-more {
-  margin-top: var(--s-3);
+.timeline-item--muted .timeline-role {
+  color: var(--muted);
   font-weight: 600;
 }
+.timeline-more {
+  padding-left: var(--s-5);
+  margin-top: var(--s-1);
+}
+.timeline-more .btn-secondary {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: var(--fs-sm);
+}
+.timeline-more .icon { width: 16px; height: 16px; }
 
 /* Habilidades */
 .skills { border-top: 1px solid var(--border); }
@@ -595,7 +599,7 @@ code {
   .article-item { flex-direction: column; gap: 2px; }
   .skill-group { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .timeline-item { padding-left: 28px; }
-  .timeline-note, .timeline-more { padding-left: 28px; }
+  .timeline-more { padding-left: 28px; }
 }
 
 @media (max-width: 480px) {
