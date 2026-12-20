@@ -24,8 +24,9 @@ ARTICLES = [
 ]
 REQUIRED_IDS = ["proyectos", "blog", "experiencia", "habilidades", "certificaciones", "contacto"]
 REQUIRED_TEXT = ["EY", "MikroBlockList", "oxidized-proxmox-lxc", "tengoping.com", "LPIC-1", "MTCRE",
-                 "Matrícula de Honor"]
-FORBIDDEN_TEXT = ["KPMG CES", "Málaga Excellence", "−90", "-90%", "90 %", "15 %", "59+", "más de 59"]
+                 "Matrícula de Honor", "© Todos los derechos reservados."]
+FORBIDDEN_TEXT = ["KPMG CES", "Málaga Excellence", "−90", "-90%", "90 %", "15 %", "59+", "más de 59",
+                  "Motril"]
 PRIVACY_PATTERNS = [
     (r"[\w.+-]+@[\w-]+\.[\w.]+", "correo electrónico"),
     (r"\+34", "prefijo telefónico +34"),
