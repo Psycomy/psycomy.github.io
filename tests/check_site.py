@@ -25,7 +25,7 @@ ARTICLES = [
 REQUIRED_IDS = ["proyectos", "blog", "experiencia", "habilidades", "certificaciones", "contacto"]
 REQUIRED_TEXT = ["EY", "MikroBlockList", "oxidized-proxmox-lxc", "tengoping.com", "LPIC-1", "MTCRE",
                  "Matrícula de Honor"]
-FORBIDDEN_TEXT = ["KPMG CES", "Málaga Excellence", "−90", "-90%", "90 %", "15 %"]
+FORBIDDEN_TEXT = ["KPMG CES", "Málaga Excellence", "−90", "-90%", "90 %", "15 %", "59+", "más de 59"]
 PRIVACY_PATTERNS = [
     (r"[\w.+-]+@[\w-]+\.[\w.]+", "correo electrónico"),
     (r"\+34", "prefijo telefónico +34"),
@@ -207,8 +207,42 @@ def check_flow_contrast(html: str, css: str, page: Page) -> list[str]:
     return [] if ratio >= 4.5 else [f".flow-node--end small contraste {ratio:.2f}:1 < 4.5:1"]
 
 
+def check_nav_order(html: str, css: str, page: Page) -> list[str]:
+    """El menú sigue el mismo orden que las secciones de la página."""
+    nav_ids = [h[1:] for h in re.findall(r'<ul class="nav">(.*?)</ul>', html, re.S)[0:1]
+               for h in re.findall(r'href="(#[^"]+)"', h)] if '<ul class="nav">' in html else []
+    page_ids = [a["id"] for _, a in page.tags if a.get("id") in nav_ids]
+    return [] if nav_ids == page_ids else [f"orden del menú {nav_ids} distinto del de la página {page_ids}"]
+
+
+def check_mobile_nav(html: str, css: str, page: Page) -> list[str]:
+    """Ningún enlace del menú se oculta en pantallas pequeñas."""
+    hidden = re.search(r"\.nav li[^{]*\{[^}]*display:\s*none", css)
+    return ["un enlace del menú se oculta con display:none"] if hidden else []
+
+
+def check_brand_label(html: str, css: str, page: Page) -> list[str]:
+    """El nombre accesible del enlace de marca coincide con su texto visible (WCAG 2.5.3)."""
+    return ["el enlace .brand tiene un aria-label distinto de su texto"] if any(
+        "brand" in a.get("class", "").split() and "aria-label" in a for a in page.find("a")) else []
+
+
+def check_apple_icon(html: str, css: str, page: Page) -> list[str]:
+    """Hay un icono PNG de 180x180 para iPhone/Safari."""
+    links = [l for l in page.find("link") if l.get("rel") == "apple-touch-icon"]
+    if not links:
+        return ['falta <link rel="apple-touch-icon">']
+    path = ROOT / links[0].get("href", "")
+    if not path.is_file():
+        return [f"no existe el icono {links[0].get('href')}"]
+    head = path.read_bytes()[:24]
+    size = (int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big"))
+    return [] if head[:8] == b"\x89PNG\r\n\x1a\n" and size == (180, 180) else [f"apple-touch-icon debe ser PNG 180x180 (es {size})"]
+
+
 CHECKS = [check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
-          check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast]
+          check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast,
+          check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon]
 
 
 def main() -> int:

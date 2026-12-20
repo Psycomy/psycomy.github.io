@@ -584,7 +584,6 @@ code {
 @media (max-width: 640px) {
   .hero { padding-top: var(--s-6); padding-bottom: var(--s-5); }
   .nav { gap: var(--s-3); }
-  .nav li:nth-child(3) { display: none; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { padding-left: 0; border-left: 0; }
   .section { padding-top: var(--s-5); padding-bottom: var(--s-5); }
@@ -592,6 +591,19 @@ code {
   .skill-group { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .timeline-item { padding-left: 28px; }
   .timeline-note { padding-left: 28px; }
+}
+
+@media (max-width: 480px) {
+  html { scroll-padding-top: 104px; }
+  .site-header-inner {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    min-height: 0;
+  }
+  .site-header nav { width: 100%; }
+  .nav { justify-content: space-between; }
 }
 
 @media (max-width: 400px) {
