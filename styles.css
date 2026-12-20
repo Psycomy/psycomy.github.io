@@ -403,7 +403,7 @@ code {
 .timeline-item {
   position: relative;
   padding-left: var(--s-5);
-  padding-bottom: var(--s-5);
+  padding-bottom: var(--s-4);
 }
 .timeline-item::before {
   content: "";
@@ -464,10 +464,15 @@ code {
   height: 1px;
   background: var(--subtle);
 }
-.timeline-note {
+.timeline-note,
+.timeline-more {
   padding-left: var(--s-5);
-  color: var(--subtle);
   font-size: var(--fs-sm);
+}
+.timeline-note { color: var(--subtle); }
+.timeline-more {
+  margin-top: var(--s-3);
+  font-weight: 600;
 }
 
 /* Habilidades */
@@ -590,7 +595,7 @@ code {
   .article-item { flex-direction: column; gap: 2px; }
   .skill-group { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .timeline-item { padding-left: 28px; }
-  .timeline-note { padding-left: 28px; }
+  .timeline-note, .timeline-more { padding-left: 28px; }
 }
 
 @media (max-width: 480px) {

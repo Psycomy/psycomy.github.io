@@ -241,7 +241,19 @@ def check_apple_icon(html: str, css: str, page: Page) -> list[str]:
     return [] if head[:8] == b"\x89PNG\r\n\x1a\n" and size == (180, 180) else [f"apple-touch-icon debe ser PNG 180x180 (es {size})"]
 
 
-CHECKS = [check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
+def check_experience_compact(html: str, css: str, page: Page) -> list[str]:
+    """La experiencia solo muestra puesto, empresa y fechas; el detalle está en LinkedIn."""
+    block = re.search(r'<ol class="timeline">(.*?)</ol>', html, re.S)
+    fails = []
+    if block and "<ul" in block.group(1):
+        fails.append("la experiencia incluye listas de tareas; el detalle va en LinkedIn")
+    section = re.search(r'id="experiencia".*?</section>', html, re.S)
+    if not section or "linkedin.com/in/antoniojesusperezortega" not in section.group(0):
+        fails.append("la sección de experiencia no enlaza a LinkedIn")
+    return fails
+
+
+CHECKS = [check_experience_compact, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
           check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast,
           check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon]
 
