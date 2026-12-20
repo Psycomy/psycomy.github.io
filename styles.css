@@ -1111,7 +1111,7 @@ code {
 .nav a.is-active { color: var(--text); }
 .nav a.is-active::after { transform: scaleX(1); }
 
-/* Hero: fondo con rejilla y un brillo que se desplaza muy despacio */
+/* Hero: brillo que se desplaza muy despacio; encima, el mapa de red (canvas .hero-net, main.js) */
 main { overflow-x: clip; }
 .hero { position: relative; isolation: isolate; }
 .hero::before {
@@ -1125,18 +1125,16 @@ main { overflow-x: clip; }
   transform: translateX(-50%);
   background:
     radial-gradient(40% 55% at 78% 30%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%),
-    radial-gradient(35% 45% at 15% 70%, color-mix(in srgb, #14b8a6 7%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--border-strong) 45%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, color-mix(in srgb, var(--border-strong) 45%, transparent) 1px, transparent 1px) 0 0 / 40px 40px;
-  background-size: 140% 140%, 140% 140%, 40px 40px, 40px 40px;
+    radial-gradient(35% 45% at 15% 70%, color-mix(in srgb, #14b8a6 7%, transparent), transparent 70%);
+  background-size: 140% 140%, 140% 140%;
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 40%, #000 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 70% 75% at 50% 40%, #000 30%, transparent 80%);
   animation: hero-drift 28s ease-in-out infinite alternate;
   pointer-events: none;
 }
 @keyframes hero-drift {
-  from { background-position: 0% 0%, 100% 100%, 0 0, 0 0; }
-  to   { background-position: 30% 20%, 70% 80%, 0 0, 0 0; }
+  from { background-position: 0% 0%, 100% 100%; }
+  to   { background-position: 30% 20%, 70% 80%; }
 }
 
 /* Hero: entrada escalonada */
@@ -1316,27 +1314,17 @@ main { overflow-x: clip; }
 }
 .project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: var(--depth); }
 
-/* Rejilla del hero: alrededor del cursor las líneas toman el color de acento (main.js, solo con ratón) */
-.hero::after {
-  content: "";
+/* Mapa de red del hero: main.js dibuja nodos, enlaces y paquetes alrededor de la foto */
+.hero-net {
   position: absolute;
   z-index: -1;
   top: -60px;
-  bottom: 0;
   left: 50%;
   width: 100vw;
+  height: calc(100% + 60px);
   transform: translateX(-50%);
-  background:
-    linear-gradient(color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
-    radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
-  -webkit-mask-image: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
-  mask-image: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
-  opacity: 0;
-  transition: opacity .5s ease;
   pointer-events: none;
 }
-.hero.is-hot::after { opacity: 1; }
 
 /* Diagramas: cada caja se ilumina cuando le llega el pulso (mismo ciclo de 2,6 s que .flow-steps li::after) */
 .flow-node { animation: node-hit 2.6s linear infinite; animation-delay: var(--hit, 0s); }
@@ -1374,14 +1362,14 @@ main { overflow-x: clip; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
   .hero-key { background: none; color: var(--accent); }
-  .hero::after, .t-caret { display: none; }
+  .t-caret { display: none; }
 }
 
 /* ── Impresión ────────────────────────────────────────────────
    Un documento limpio, tipo CV: tinta negra sobre blanco, una columna,
    sin navegación ni botones, y con las direcciones de los enlaces escritas. */
 @media print {
-  .hero::after, .t-caret { display: none !important; }
+  .hero-net, .t-caret { display: none !important; }
   .terminal .t-line { opacity: 1 !important; transform: none !important; }
   .project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: none !important; background-image: none !important; }
   .hero-photo { translate: none !important; }
