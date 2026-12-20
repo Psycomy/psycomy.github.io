@@ -261,7 +261,32 @@ def check_experience_compact(html: str, css: str, page: Page) -> list[str]:
     return fails
 
 
-CHECKS = [check_experience_compact, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
+CERT_LOGOS = {"MTCRE": "MikroTik", "MTCTCE": "MikroTik", "MTCNA": "MikroTik", "AZ-900": "Microsoft Azure",
+              "AWS Cloud Practitioner": "Amazon Web Services", "CCNAv7 Enterprise": "Cisco",
+              "CCNAv7 Switching": "Cisco", "LPIC-1": "Linux Professional Institute"}
+
+
+def check_certs(html: str, css: str, page: Page) -> list[str]:
+    """8 certificaciones (sin Comunix), cada una con el logotipo de su fabricante, y el dato del hero cuadra."""
+    items = re.findall(r'<li class="cert">(.*?)</li>', html, re.S)
+    fails = []
+    if "Comunix" in html or "Hacking Ético" in html:
+        fails.append("la certificación de Comunix debe quitarse")
+    if len(items) != len(CERT_LOGOS):
+        fails.append(f"debe haber {len(CERT_LOGOS)} certificaciones (hay {len(items)})")
+    for name, brand in CERT_LOGOS.items():
+        item = next((i for i in items if f'class="cert-name">{name}<' in i), None)
+        if item is None:
+            fails.append(f"falta la certificación {name}")
+        elif not re.search(rf'<svg[^>]*class="cert-logo"[^>]*>.*?<title>{re.escape(brand)}</title>', item, re.S):
+            fails.append(f"{name} no lleva el logotipo de {brand}")
+    stat = re.search(r'<dt class="stat-label">Certificaciones</dt><dd class="stat-value">(\d+)</dd>', html)
+    if not stat or int(stat.group(1)) != len(items):
+        fails.append("la cifra de certificaciones del inicio no coincide con la lista")
+    return fails
+
+
+CHECKS = [check_certs, check_experience_compact, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
           check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast,
           check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon]
 
