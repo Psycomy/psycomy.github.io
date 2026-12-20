@@ -1230,3 +1230,191 @@ main { overflow-x: clip; }
   .reveal { opacity: 1; transform: none; }
   .hero-key { background: none; color: var(--accent); }
 }
+
+/* ── Impresión ────────────────────────────────────────────────
+   Un documento limpio, tipo CV: tinta negra sobre blanco, una columna,
+   sin navegación ni botones, y con las direcciones de los enlaces escritas. */
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #111;
+    --muted: #333;
+    --subtle: #555;
+    --border: #ccc;
+    --border-strong: #999;
+    --accent: #0f766e;
+    --accent-ink: #115e59;
+    --accent-tint: #fff;
+    color-scheme: light;
+  }
+
+  html { font-size: 9.5pt; }
+  body { background: #fff; color: var(--text); line-height: 1.45; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  /* Lo que aún no se había mostrado al hacer scroll también se imprime */
+  .reveal, .reveal::after, .timeline-item.reveal::after { opacity: 1 !important; transform: none !important; }
+
+  /* Fuera: navegación, decoración e interacción */
+  .scroll-progress, .skip-link, .site-header, .hero::before, .hero-actions,
+  .hero-status .status-dot, .project-aside, .blog-feature .shot, .timeline-more,
+  .articles-title, .articles, .chips-legend, .footer-bottom .to-top,
+  .contact-eyebrow, .section-icon, .skill-icon { display: none !important; }
+
+  main { overflow: visible; }
+  .wrap { max-width: none; padding-inline: 0; }
+
+  /* Cabecera del documento */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26mm;
+    column-gap: 8mm;
+    align-items: start;
+    padding: 0 0 4mm;
+  }
+  .hero-photo { width: 26mm; border-radius: 4px; border-color: var(--border); order: 0; margin: 0; }
+  .hero-status {
+    display: block;
+    margin: 0 0 1mm;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--subtle);
+    font-size: 8.5pt;
+  }
+  .hero-name { margin-bottom: 1mm; color: var(--text); font-size: 13pt; font-weight: 700; }
+  .hero-name::after { content: " · antoniojperez.tengoping.com"; color: var(--subtle); font-size: 9pt; font-weight: 400; }
+  .hero-title { max-width: none; font-size: 17pt; letter-spacing: -0.02em; }
+  .hero-key { background: none; color: var(--accent-ink); -webkit-text-fill-color: currentColor; }
+  .hero-lead { max-width: none; margin-top: 2mm; font-size: 10pt; line-height: 1.45; }
+  .stats { margin-top: 4mm; border-top: 1px solid var(--border); }
+  .stat { padding: 2mm 3mm 0 0; }
+  .stat + .stat { padding-left: 3mm; }
+  .stat-value { font-size: 13pt; }
+  .stat-label { font-size: 8pt; }
+
+  /* Secciones en una sola columna */
+  .section, .section--stacked {
+    display: block;
+    padding: 4mm 0 0;
+    margin-top: 2mm;
+    border-top: 1px solid var(--border);
+  }
+  .section::before { display: none; }
+  .section-head { margin-bottom: 2mm; break-after: avoid; break-inside: avoid; }
+  .section-title { font-size: 12pt; color: var(--accent-ink); break-after: avoid; }
+  .section-intro { max-width: none; margin-top: 0.5mm; font-size: 8.5pt; }
+  .prose, .prose p { max-width: none; font-size: 9.5pt; line-height: 1.5; }
+  .prose p + p { margin-top: 1.5mm; }
+
+  /* Experiencia */
+  .timeline-item, .timeline-item--muted { padding: 0 0 3mm 5mm; }
+  .timeline-when, .timeline-role, .timeline-org { break-after: avoid; }
+  .highlight, .timeline-points li, .facts-list li, .card-tags { break-inside: avoid; }
+  .timeline-item::before { width: 7px; height: 7px; top: 4px; border-width: 1.5px; }
+  .timeline-item:not(:last-child)::after { left: 3.5px; top: 14px; }
+  .timeline-role, .timeline-item--key .timeline-role { font-size: 10.5pt; }
+  .timeline-summary, .timeline-points, .highlight, .timeline-item .card-tags { max-width: none; }
+  .timeline-points { margin-top: 1mm; }
+  .timeline-points li + li { margin-top: 0.5mm; }
+  .highlight { margin-top: 1.5mm; padding: 1.5mm 3mm; background: none; border-left-width: 2px; }
+  .card-tags { margin-top: 1.5mm; gap: 1mm; }
+  .card-tags li, .chip { padding: 0 1.5mm; font-size: 7.5pt; line-height: 1.6; background: none; border-color: var(--border); color: var(--muted); }
+
+  /* Proyectos */
+  .projects { gap: 3mm; }
+  .project { display: block; padding: 0; border: 0; }
+  .project-title, .project-facts dt { break-after: avoid; }
+  .project-lead { break-before: avoid; }
+  .project + .project { padding-top: 3mm; border-top: 1px dashed var(--border); }
+  .project-title { font-size: 11pt; }
+  .project-lead { font-size: 9.5pt; }
+  .project-facts { margin-top: 1.5mm; }
+  .project-facts > div + div { margin-top: 1mm; }
+  .project-facts dt { font-size: 8pt; }
+
+  /* Botones y enlaces: texto con su dirección */
+  .project-actions, .blog-feature .project-actions {
+    display: block;
+    margin-top: 1.5mm;
+    padding: 0;
+    border: 0;
+  }
+  .btn-primary, .btn-secondary, .btn-sm {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+  .btn-sm + .btn-sm::before { content: "  ·  "; color: var(--subtle); font-weight: 400; }
+  .btn-sm .icon, .footer-links .icon { display: none; }
+  .project-actions a::after,
+  .footer-links a::after {
+    content: " (" attr(href) ")";
+    color: var(--subtle);
+    font-family: var(--mono);
+    font-size: 7.5pt;
+    font-weight: 400;
+    word-break: break-all;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Habilidades y certificaciones */
+  .skill-cards { grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+  .skill-card, .cert, .skills-extra, .blog-feature { padding: 2mm; border-color: var(--border); background: none; break-inside: avoid; }
+  .skill-card-title { font-size: 9.5pt; }
+  .chips { margin-top: 1mm; gap: 1mm; }
+  .chip--lab { border-style: dashed; }
+  .skills-extra { margin-top: 2mm; padding: 0; }
+  .skills-row { grid-template-columns: 38mm minmax(0, 1fr); padding: 1.5mm 2mm; }
+  .skills-row dt { font-size: 9pt; }
+  .certs { grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+  .cert { gap: 2mm; }
+  .cert-logo { width: 14px; height: 14px; padding: 3px; }
+  .cert-name { font-size: 9pt; }
+  .cert-meta { font-size: 7.5pt; }
+  .education { margin-top: 3mm; padding-top: 2mm; break-inside: avoid; }
+
+  /* Blog */
+  .blog-feature { padding: 0; border: 0; }
+  .blog-lead { margin-top: 0; }
+
+  /* Contacto */
+  .site-footer { margin-top: 4mm; padding: 0; break-inside: avoid; }
+  .contact-card {
+    display: block;
+    padding: 3mm 0 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
+    color: var(--text);
+  }
+  .contact-card::before { display: none; }
+  .footer-title { color: var(--accent-ink); font-size: 12pt; font-weight: 700; letter-spacing: -0.015em; }
+  .footer-text { color: var(--muted); font-size: 9pt; }
+  .footer-links { display: block; margin-top: 1mm; }
+  .footer-links li { display: block; }
+  .footer-links a,
+  .footer-links li:first-child a {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 9pt;
+  }
+  .footer-bottom { padding-top: 2mm; font-size: 7.5pt; }
+}
