@@ -78,7 +78,7 @@ PAIRS: list[tuple[str, str]] = [
     (">may. 2022<", ">May 2022<"),
     (">may. 2010<", ">May 2010<"),
     (">jun. 2019<", ">Jun 2019<"),
-    ("Técnico de Plataforma Base", "Systems Administrator"),
+    ("Administrador de sistemas (Plataforma Base)", "Systems Administrator"),
     ("Me incorporé tras la adquisición de Wiber por Avatel Telecom. Administro la plataforma de sistemas corporativa en producción.",
      "I joined after Avatel Telecom acquired Wiber. I run the corporate systems platform in production."),
     ("Administro y mantengo servidores Linux (Oracle Linux y Red Hat) en el entorno de producción corporativo.",
