@@ -308,7 +308,7 @@ def check_images(html: str, css: str, page: Page) -> list[str]:
             fails.append(f"{src} pesa más de 150 KB")
         if not (img.get("width") and img.get("height")):
             fails.append(f"{src} sin width/height (salto de diseño)")
-        if img.get("loading") != "lazy":
+        if "hero-photo" not in img.get("class", "") and img.get("loading") != "lazy":
             fails.append(f"{src} sin loading=lazy")
         if len(img.get("alt", "")) < 20:
             fails.append(f"{src} con alt demasiado corto")

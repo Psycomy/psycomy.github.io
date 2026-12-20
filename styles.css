@@ -156,11 +156,25 @@ code {
   padding-top: var(--s-7);
   padding-bottom: var(--s-6);
 }
+.hero-id {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+.hero-photo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--bg), 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent);
+}
 .hero-name {
   color: var(--muted);
   font-size: var(--fs-md);
   font-weight: 500;
-  margin-bottom: var(--s-3);
 }
 .hero-title {
   max-width: 19ch;
