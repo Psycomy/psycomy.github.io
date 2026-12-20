@@ -1238,6 +1238,7 @@ main { overflow-x: clip; }
     transform: translateY(-3px);
     border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
     box-shadow:
+      var(--depth-edge),
       0 0 0 3px color-mix(in srgb, var(--accent) 7%, transparent),
       0 14px 30px -14px rgb(15 118 110 / 0.28);
   }
@@ -1263,17 +1264,91 @@ main { overflow-x: clip; }
 .header-cta:active,
 .footer-links a:active { transform: scale(.97); }
 
+/* Profundidad: filo de luz arriba y sombras en capas, sin animación */
+:root {
+  --depth-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --depth: var(--depth-edge), 0 1px 2px rgb(28 25 23 / 0.06), 0 10px 24px -14px rgb(28 25 23 / 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --depth-edge: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --depth: var(--depth-edge), 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 30px -16px rgb(0 0 0 / 0.8);
+  }
+  .project, .skill-card, .cert, .education, .blog-feature, .skills-extra {
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.025), transparent 120px);
+  }
+}
+.project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: var(--depth); }
+
+/* Rejilla del hero: alrededor del cursor las líneas toman el color de acento (main.js, solo con ratón) */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -60px;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
+  -webkit-mask-image: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+  mask-image: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+.hero.is-hot::after { opacity: 1; }
+
+/* Diagramas: cada caja se ilumina cuando le llega el pulso (mismo ciclo de 2,6 s que .flow-steps li::after) */
+.flow-node { animation: node-hit 2.6s linear infinite; animation-delay: var(--hit, 0s); }
+.flow-steps li:nth-child(1) .flow-node { --hit: -.2s; }
+.flow-steps li:nth-child(2) .flow-node { --hit: 1.35s; }
+.flow-steps li:nth-child(3) .flow-node { --hit: 2s; }
+.flow-steps li:nth-child(4) .flow-node { --hit: 2.65s; animation-name: node-hit-end; }
+@keyframes node-hit {
+  0%        { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  22%, 100% { border-color: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes node-hit-end {
+  0%        { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+  25%, 100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Terminal: main.js colorea las marcas y, al verse, escribe la salida línea a línea */
+.terminal .t-ok { color: #4ade80; }
+.terminal .t-arrow { color: #5eead4; }
+.terminal .t-line { display: block; }
+.terminal.is-typing .t-line { opacity: 0; transform: translateY(3px); }
+.terminal .t-line.is-on { opacity: 1; transform: none; transition: opacity .25s ease, transform .25s ease; }
+.t-caret {
+  display: inline-block;
+  width: .55em;
+  height: 1.05em;
+  vertical-align: -2px;
+  background: #5eead4;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
   .hero-key { background: none; color: var(--accent); }
+  .hero::after, .t-caret { display: none; }
 }
 
 /* ── Impresión ────────────────────────────────────────────────
    Un documento limpio, tipo CV: tinta negra sobre blanco, una columna,
    sin navegación ni botones, y con las direcciones de los enlaces escritas. */
 @media print {
+  .hero::after, .t-caret { display: none !important; }
+  .terminal .t-line { opacity: 1 !important; transform: none !important; }
+  .project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: none !important; background-image: none !important; }
+  .hero-photo { translate: none !important; }
   @page { size: A4; margin: 14mm 14mm 16mm; }
 
   :root {
