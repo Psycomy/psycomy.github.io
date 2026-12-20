@@ -22,11 +22,12 @@ ARTICLES = [
     "https://tengoping.com/blog/selinux-contextos-modos-depuracion/",
     "https://tengoping.com/blog/auditd-auditoria-eventos-sistema-linux/",
 ]
-REQUIRED_IDS = ["proyectos", "blog", "experiencia", "habilidades", "certificaciones", "contacto"]
+REQUIRED_IDS = ["sobre-mi", "proyectos", "blog", "experiencia", "habilidades", "certificaciones", "contacto"]
 REQUIRED_TEXT = ["EY", "MikroBlockList", "oxidized-proxmox-lxc", "tengoping.com", "LPIC-1", "MTCRE",
                  "Matrícula de Honor", "© Todos los derechos reservados."]
 FORBIDDEN_TEXT = ["KPMG CES", "Málaga Excellence", "−90", "-90%", "90 %", "15 %", "59+", "más de 59",
-                  "Motril", "Alois"]
+                  "Motril", "Alois", "Andrés Alejandro", "Frio Nature", "Castell",
+                  "asistencia de Claude", "asistido con", "Hacking Ético"]
 PRIVACY_PATTERNS = [
     (r"[\w.+-]+@[\w-]+\.[\w.]+", "correo electrónico"),
     (r"\+34", "prefijo telefónico +34"),
@@ -241,23 +242,117 @@ def check_apple_icon(html: str, css: str, page: Page) -> list[str]:
     return [] if head[:8] == b"\x89PNG\r\n\x1a\n" and size == (180, 180) else [f"apple-touch-icon debe ser PNG 180x180 (es {size})"]
 
 
-def check_experience_compact(html: str, css: str, page: Page) -> list[str]:
-    """La experiencia solo muestra puesto, empresa y fechas; el detalle está en LinkedIn."""
-    block = re.search(r'<ol class="timeline">(.*?)</ol>', html, re.S)
+def check_experience_detail(html: str, css: str, page: Page) -> list[str]:
+    """Avatel y Wiber detallan responsabilidades; Wiber destaca Zabbix desde cero; LinkedIn sigue enlazado."""
     fails = []
-    if block and "<ul" in block.group(1):
-        fails.append("la experiencia incluye listas de tareas; el detalle va en LinkedIn")
     section = re.search(r'id="experiencia".*?</section>', html, re.S)
-    if not section or "linkedin.com/in/antoniojesusperezortega" not in section.group(0):
-        fails.append("la sección de experiencia no enlaza a LinkedIn")
-    if section and not re.search(r'class="btn-secondary[^"]*"[^>]*href="https://www\.linkedin\.com/in/antoniojesusperezortega"'
-                                 r'|href="https://www\.linkedin\.com/in/antoniojesusperezortega"[^>]*class="btn-secondary',
-                                 section.group(0)):
-        fails.append("el enlace a LinkedIn de Experiencia debe ser un botón secundario (opción C)")
-    if block and not re.search(r'timeline-item[^"]*muted.*?2010.*?2019.*?logística', block.group(1), re.S):
+    body = section.group(0) if section else ""
+    items = re.findall(r'<li class="timeline-item[^"]*">(.*?)\n          </li>', body, re.S)
+    for org, minimum in (("Avatel Telecom", 3), ("Wiber", 3)):
+        item = next((i for i in items if f'class="timeline-org">{org}<' in i), "")
+        points = re.search(r'<ul class="timeline-points">(.*?)</ul>', item, re.S)
+        if not points or points.group(1).count("<li>") < minimum:
+            fails.append(f"{org} debe tener al menos {minimum} responsabilidades")
+    wiber = next((i for i in items if 'class="timeline-org">Wiber<' in i), "")
+    if not re.search(r'class="highlight".*?Zabbix.*?desde cero.*?SNMP', wiber, re.S):
+        fails.append("Wiber debe destacar la implantación de Zabbix desde cero con SNMP")
+    if not re.search(r'class="btn-secondary[^"]*"[^>]*href="https://www\.linkedin\.com/in/antoniojesusperezortega"', body):
+        fails.append("la experiencia debe acabar con el botón a LinkedIn")
+    if not re.search(r'timeline-item[^"]*muted.*?2010.*?2019.*?logística', body, re.S):
         fails.append("la etapa de logística 2010–2019 debe ser el último punto (atenuado) de la línea de tiempo")
-    if "timeline-note" in html:
-        fails.append("sobra la nota suelta bajo la línea de tiempo")
+    return fails
+
+
+PROJECTS = {"MikroBlockList": "https://github.com/Psycomy/MikroBlockList",
+            "oxidized-proxmox-lxc": "https://github.com/Psycomy/oxidized-proxmox-lxc",
+            "tengoping.com": "https://github.com/Psycomy/tengoping.com"}
+
+
+def check_projects(html: str, css: str, page: Page) -> list[str]:
+    """Cada proyecto explica qué resuelve, cómo funciona, sus decisiones y mi papel, con enlace a GitHub."""
+    fails = []
+    projects = re.findall(r'<article class="project">(.*?)</article>', html, re.S)
+    for name, repo in PROJECTS.items():
+        art = next((p for p in projects if f'class="project-title">{name}<' in p), None)
+        if art is None:
+            fails.append(f"falta el proyecto {name}")
+            continue
+        for label in ("Cómo funciona", "Decisiones técnicas", "Mi papel"):
+            if f"<dt>{label}</dt>" not in art:
+                fails.append(f"{name}: falta «{label}»")
+        if "<dt>Problema</dt>" not in art and "<dt>Qué es</dt>" not in art:
+            fails.append(f"{name}: falta el problema que resuelve")
+        if f'href="{repo}"' not in art:
+            fails.append(f"{name}: falta el enlace a GitHub")
+        if "<img" not in art and 'class="terminal"' not in art:
+            fails.append(f"{name}: falta una captura o salida real")
+    return fails
+
+
+def check_images(html: str, css: str, page: Page) -> list[str]:
+    """Las imágenes existen, son WebP ligeros y llevan alt, dimensiones y carga diferida."""
+    fails = []
+    for img in page.find("img"):
+        src = img.get("src", "")
+        path = ROOT / src
+        if not path.is_file():
+            fails.append(f"no existe la imagen {src}")
+        elif path.stat().st_size > 150_000:
+            fails.append(f"{src} pesa más de 150 KB")
+        if not (img.get("width") and img.get("height")):
+            fails.append(f"{src} sin width/height (salto de diseño)")
+        if img.get("loading") != "lazy":
+            fails.append(f"{src} sin loading=lazy")
+        if len(img.get("alt", "")) < 20:
+            fails.append(f"{src} con alt demasiado corto")
+    return fails
+
+
+def check_seo_files(html: str, css: str, page: Page) -> list[str]:
+    """Datos estructurados válidos, robots.txt, sitemap.xml y página 404."""
+    import json
+    fails = []
+    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    try:
+        data = json.loads(ld.group(1)) if ld else None
+        if not data or data.get("@type") != "Person" or "https://github.com/Psycomy" not in data.get("sameAs", []):
+            fails.append("JSON-LD Person incompleto")
+    except ValueError as e:
+        fails.append(f"JSON-LD no válido: {e}")
+    if not _meta(page, "property", "og:image:alt"):
+        fails.append("falta meta og:image:alt")
+    for name in ("robots.txt", "sitemap.xml", "404.html"):
+        if not (ROOT / name).is_file():
+            fails.append(f"falta {name}")
+    if (ROOT / "robots.txt").is_file() and "sitemap.xml" not in (ROOT / "robots.txt").read_text(encoding="utf-8"):
+        fails.append("robots.txt no enlaza el sitemap")
+    return fails
+
+
+def check_skills_tiers(html: str, css: str, page: Page) -> list[str]:
+    """Habilidades en tarjetas; lo de laboratorio va marcado (también para lectores de pantalla) y no como producción."""
+    block = re.search(r'<ul class="skill-cards">(.*?)\n        </ul>', html, re.S)
+    if not block:
+        return ["las habilidades deben ir en tarjetas (.skill-cards)"]
+    chips = re.findall(r'<li class="(chip(?: chip--lab)?)">(.*?)</li>', block.group(1))
+    fails = []
+    for cls, body in chips:
+        name = re.sub(r"<[^>]+>.*", "", body)
+        lab = cls.endswith("--lab")
+        if lab != ("(laboratorio)" in body):
+            fails.append(f"la etiqueta {name} no anuncia su nivel a los lectores de pantalla")
+        if name in ("Podman", "Azure", "AWS") and not lab:
+            fails.append(f"{name} debe ir marcado como laboratorio")
+        if name in ("Docker", "Grafana", "Ubiquiti", "VMware vSphere", "Zabbix", "Proxmox VE") and lab:
+            fails.append(f"{name} es de producción")
+    for card in re.findall(r'<h3 class="skill-card-title">(.*?)</h3>', block.group(1), re.S):
+        icon = re.match(r'<svg class="skill-icon" aria-hidden="true"><use href="#([\w-]+)"/></svg>', card)
+        if not icon:
+            fails.append(f"la tarjeta {re.sub(r'<[^>]+>', '', card)} no tiene icono decorativo")
+        elif f'<symbol id="{icon.group(1)}"' not in html:
+            fails.append(f"el icono #{icon.group(1)} no existe en el sprite")
+    if ".sr-only" not in css:
+        fails.append("falta la clase .sr-only")
     return fails
 
 
@@ -300,7 +395,24 @@ def check_footer_icons(html: str, css: str, page: Page) -> list[str]:
     return fails
 
 
-CHECKS = [check_footer_icons, check_certs, check_experience_compact, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
+def check_section_icons(html: str, css: str, page: Page) -> list[str]:
+    """Cada título de sección (y el del pie) empieza con un icono decorativo que existe en el sprite."""
+    fails = []
+    titles = re.findall(r'<h2 class="(?:section|footer)-title"[^>]*>(.*?)</h2>', html, re.S)
+    if len(titles) < 7:
+        fails.append(f"se esperaban 7 títulos de sección (hay {len(titles)})")
+    for body in titles:
+        icon = re.match(r'<svg class="section-icon" aria-hidden="true"><use href="#([\w-]+)"/></svg>', body)
+        label = re.sub(r"<[^>]+>", "", body)
+        if not icon:
+            fails.append(f"la sección «{label}» no tiene icono")
+        elif f'<symbol id="{icon.group(1)}"' not in html:
+            fails.append(f"el icono #{icon.group(1)} de «{label}» no existe")
+    return fails
+
+
+CHECKS = [check_section_icons, check_footer_icons, check_certs, check_experience_detail, check_projects, check_images,
+          check_seo_files, check_skills_tiers, check_privacy, check_sections, check_anchors, check_links, check_meta, check_alt,
           check_content, check_articles, check_tracked_private, check_git_identity, check_flow_contrast,
           check_nav_order, check_mobile_nav, check_brand_label, check_apple_icon]
 

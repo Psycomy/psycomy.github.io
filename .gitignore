@@ -3,3 +3,4 @@ documentos/
 docs/
 tests/__pycache__/
 .claude/
+.playwright-mcp/
