@@ -1,0 +1,16 @@
+# Archivos del repositorio que no forman parte de la web publicada
+.git
+.github
+.lighthouseci
+.superpowers
+.claude
+docs
+documentos
+tests
+tools
+node_modules
+README.md
+lighthouserc.json
+wrangler.jsonc
+.assetsignore
+.gitignore

@@ -1,0 +1,12 @@
+// Configuración del Worker de Cloudflare que sirve la web (archivos estáticos).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "psycomy-github-io",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // Las rutas que no existen devuelven 404.html (por defecto la respuesta va vacía)
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -6,7 +6,7 @@
 Web personal de Antonio J. Pérez, Administrador de Sistemas y Redes: <https://antoniojperez.tengoping.com/>
 
 - HTML, CSS y JavaScript escritos a mano, sin frameworks ni dependencias.
-- Desplegada en Cloudflare Pages con cabeceras de seguridad (`_headers`): CSP estricta, sin scripts en línea.
+- Desplegada en Cloudflare (Worker con archivos estáticos, `wrangler.jsonc`) con cabeceras de seguridad (`_headers`): CSP estricta, sin scripts en línea.
 - Versión en inglés en `/en/`, generada a partir de la española con `tools/build_en.py`.
 - Una GitHub Action diaria lee el RSS de [tengoping.com](https://tengoping.com) y actualiza los últimos artículos (`tools/update_from_rss.py`).
 - En cada push: `tests/check_site.py` (contenido, enlaces, accesibilidad, SEO, privacidad) y Lighthouse, que debe superar 90 en rendimiento y 95 en el resto.
