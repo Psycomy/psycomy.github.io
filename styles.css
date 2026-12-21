@@ -1035,6 +1035,72 @@ code {
   .nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 20px; }
 }
 
+/* Menú en una fila (theme.js pone .nav-fit): sin las dos filas de arriba. Si los nombres no caben,
+   main.js pone .nav-as-icons y cada enlace muestra solo el icono de su sección. */
+.nav-icon { display: none; }
+@media (max-width: 880px) {
+  html.nav-fit .site-header .nav { display: flex; flex-wrap: nowrap; }
+}
+html.nav-as-icons .site-header .nav { justify-content: space-between; column-gap: 0; }
+html.nav-as-icons .site-header .nav a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 34px;
+  padding: 0;
+  color: var(--subtle);
+}
+html.nav-as-icons .site-header .nav a:hover { color: var(--text); }
+html.nav-as-icons .site-header .nav a.is-active { color: var(--accent); }
+html.nav-as-icons .site-header .nav a::after { bottom: 0; left: 10px; right: 10px; }
+html.nav-as-icons .nav-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.nav-as-icons .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Acordeón en móvil (main.js convierte cada título de sección en un botón): plegadas solo se ve
+   el título; la sección abierta muestra su entradilla y su contenido. */
+.section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.section-chevron {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: var(--subtle);
+  transition: transform .25s var(--ease-out);
+}
+.is-open .section-chevron { transform: rotate(180deg); }
+.is-collapsible:not(.is-open) { padding-top: var(--s-3); padding-bottom: var(--s-3); row-gap: 0; }
+.is-collapsible:not(.is-open) .section-intro { display: none; }
+
 @media (max-width: 640px) {
   .hero { padding-top: var(--s-6); padding-bottom: var(--s-5); }
   .nav { column-gap: var(--s-3); }
@@ -1371,7 +1437,8 @@ main { overflow-x: clip; }
    Un documento limpio, tipo CV: tinta negra sobre blanco, una columna,
    sin navegación ni botones, y con las direcciones de los enlaces escritas. */
 @media print {
-  .hero-net, .t-caret { display: none !important; }
+  .hero-net, .t-caret, .section-chevron { display: none !important; }
+  .section-body[hidden] { display: block !important; content-visibility: visible !important; }
   .terminal .t-line { opacity: 1 !important; transform: none !important; }
   .project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: none !important; background-image: none !important; }
   .hero-photo { translate: none !important; }

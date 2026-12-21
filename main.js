@@ -47,25 +47,187 @@
     update();
   }
 
-  /* Sección activa en el menú */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-  if (links.length && "IntersectionObserver" in window) {
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove("is-active"); });
-        var link = byId[e.target.id];
-        if (link) link.classList.add("is-active");
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    /* #inicio no tiene enlace: al volver arriba se limpia el marcado. */
-    Object.keys(byId).concat("inicio").forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) spy.observe(el);
+  /* Menú en una fila: si los nombres no caben (en móvil, sobre todo en español), se cambian por
+     los iconos de cada sección, como el botón de LinkedIn. El nombre sigue en el enlace para
+     lectores de pantalla y como title. theme.js ya ha puesto .nav-fit antes de pintar. */
+  (function () {
+    var nav = document.querySelector(".site-header nav");
+    var list = nav && nav.querySelector(".nav");
+    if (!list) { root.classList.remove("nav-fit"); return; }
+    var icons = { "sobre-mi": "sec-user", "experiencia": "sec-briefcase", "proyectos": "sec-branch",
+      "habilidades": "sec-wrench", "blog": "sec-file", "contacto": "sec-message" };
+    Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) {
+      var icon = icons[a.getAttribute("href").slice(1)];
+      var text = a.textContent;
+      var label = document.createElement("span");
+      label.className = "nav-label";
+      label.textContent = text;
+      a.textContent = "";
+      if (icon) a.insertAdjacentHTML("beforeend", '<svg class="nav-icon" aria-hidden="true"><use href="#' + icon + '"/></svg>');
+      a.appendChild(label);
+      a.title = text;
     });
+    var stacked = window.matchMedia("(max-width: 880px)");
+    var fit = function () {
+      root.classList.remove("nav-as-icons");
+      if (stacked.matches && list.scrollWidth > nav.clientWidth + 1) root.classList.add("nav-as-icons");
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(nav);
+    else window.addEventListener("resize", fit);
+    fit();
+  })();
+
+  /* Sección activa en el menú: la última cuyo principio ha pasado bajo la cabecera, y al llegar
+     al final de la página, la última del menú. No depende de una franja a mitad de pantalla,
+     que con las secciones plegadas en móvil (página corta) no alcanzaban las últimas.
+     Las secciones sin enlace (Certificaciones) dejan marcada la anterior; arriba del todo, ninguna. */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var spyTargets = links.map(function (a) {
+    return { link: a, el: document.getElementById(a.getAttribute("href").slice(1)) };
+  }).filter(function (t) { return t.el; });
+  if (spyTargets.length) {
+    var spyHeader = document.querySelector(".site-header");
+    var spyPending = false;
+    var spyForced = null, spySettled = false, spyTimer = 0;
+    var spyMark = function (current) {
+      spyTargets.forEach(function (t) { t.link.classList.toggle("is-active", t === current); });
+    };
+    var spyUpdate = function () {
+      spyPending = false;
+      if (spyForced) return;
+      var vh = window.innerHeight, y = window.scrollY;
+      var line = (spyHeader ? spyHeader.getBoundingClientRect().bottom : 0) + 32;
+      /* En la última pantalla de recorrido la línea baja hasta el borde inferior: así también se
+         marcan las secciones del final, que no pueden subir hasta la cabecera. */
+      var rest = document.documentElement.scrollHeight - vh - y;
+      var zone = vh * 0.6;
+      if (y > 0 && rest < zone) line += (vh - line) * (1 - Math.max(rest, 0) / zone);
+      var current = null;
+      spyTargets.forEach(function (t) { if (t.el.getBoundingClientRect().top <= line) current = t; });
+      spyMark(current);
+    };
+    var spySchedule = function () {
+      if (!spyPending) { spyPending = true; window.requestAnimationFrame(spyUpdate); }
+    };
+    /* Al tocar un enlace del menú, su sección queda marcada durante el salto y hasta que se
+       vuelva a desplazar la página. */
+    var spyRelease = function () { spyForced = null; spySchedule(); };
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        var t = spyTargets.filter(function (s) { return s.link === a; })[0];
+        if (!t) return;
+        spyForced = t; spySettled = false;
+        spyMark(t);
+        clearTimeout(spyTimer);
+        spyTimer = setTimeout(function () { spySettled = true; }, 1200);
+      });
+    });
+    var spyUserScroll = function () { if (spyForced) spyRelease(); };
+    window.addEventListener("wheel", spyUserScroll, { passive: true });
+    window.addEventListener("touchmove", spyUserScroll, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (/^(Arrow|Page|Home|End| )/.test(e.key)) spyUserScroll();
+    });
+    window.addEventListener("scrollend", function () { if (spyForced) spySettled = true; });
+    window.addEventListener("scroll", function () {
+      if (spyForced && spySettled) { clearTimeout(spyTimer); spyTimer = setTimeout(spyRelease, 150); }
+      spySchedule();
+    }, { passive: true });
+    window.addEventListener("resize", spySchedule);
+    /* Al abrir o cerrar una sección cambia la altura de la página sin que haya scroll */
+    if ("ResizeObserver" in window) new ResizeObserver(spySchedule).observe(document.body);
+    spyUpdate();
   }
+
+  /* Acordeón en móvil: cada sección muestra solo su título y se despliega al tocarlo, para que la
+     página no se haga larga. Se abre sola al llegar desde el menú o un enlace (#id) y al buscar
+     texto con el navegador (hidden="until-found"). En pantallas anchas todo queda como siempre. */
+  (function () {
+    var mobile = window.matchMedia("(max-width: 640px)");
+    var chevron = '<svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var items = Array.prototype.slice.call(document.querySelectorAll("main .section")).map(function (section) {
+      var title = section.querySelector(".section-title");
+      var body = section.querySelector(".section-body");
+      if (!title || !body) return null;
+      if (!body.id) body.id = section.id + "-body";
+      return { section: section, title: title, body: body, button: null };
+    }).filter(Boolean);
+    if (!items.length) return;
+
+    var setOpen = function (item, open) {
+      if (!item.button) return;
+      item.section.classList.toggle("is-open", open);
+      item.button.setAttribute("aria-expanded", String(open));
+      if (open) item.body.removeAttribute("hidden");
+      else item.body.setAttribute("hidden", "until-found");
+    };
+
+    var enable = function () {
+      items.forEach(function (item) {
+        if (item.button) return;
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "section-toggle";
+        button.setAttribute("aria-controls", item.body.id);
+        while (item.title.firstChild) button.appendChild(item.title.firstChild);
+        button.insertAdjacentHTML("beforeend", chevron);
+        item.title.appendChild(button);
+        item.button = button;
+        item.section.classList.add("is-collapsible");
+        button.addEventListener("click", function () {
+          setOpen(item, !item.section.classList.contains("is-open"));
+        });
+        setOpen(item, false);
+      });
+    };
+    var disable = function () {
+      items.forEach(function (item) {
+        if (!item.button) return;
+        var chev = item.button.querySelector(".section-chevron");
+        if (chev) chev.remove();
+        while (item.button.firstChild) item.title.appendChild(item.button.firstChild);
+        item.button.remove();
+        item.button = null;
+        item.body.removeAttribute("hidden");
+        item.section.classList.remove("is-collapsible", "is-open");
+      });
+    };
+
+    /* Abre la sección que contiene el destino de un enlace interno */
+    var openFor = function (id) {
+      var target = id && document.getElementById(id);
+      if (!target) return false;
+      var opened = false;
+      items.forEach(function (item) {
+        if (item.button && item.section.contains(target) && !item.section.classList.contains("is-open")) {
+          setOpen(item, true);
+          opened = true;
+        }
+      });
+      return opened;
+    };
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) openFor(decodeURIComponent(a.getAttribute("href").slice(1)));
+    }, true);
+    window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+    items.forEach(function (item) {
+      item.body.addEventListener("beforematch", function () { setOpen(item, true); });
+    });
+    window.addEventListener("beforeprint", function () { items.forEach(function (item) { setOpen(item, true); }); });
+
+    var apply = function () { if (mobile.matches) enable(); else disable(); };
+    apply();
+    if (mobile.addEventListener) mobile.addEventListener("change", apply);
+    else if (mobile.addListener) mobile.addListener(apply);
+
+    /* Si se llega con #id a algo plegado, se abre y se vuelve a llevar a la vista */
+    var hash = decodeURIComponent(location.hash.slice(1));
+    if (openFor(hash)) {
+      var el = document.getElementById(hash);
+      if (el) window.requestAnimationFrame(function () { el.scrollIntoView(); });
+    }
+  })();
 
   /* Cabecera fija: al saltar a una sección, el título queda justo debajo de ella. Su altura cambia
      con el ancho (en móvil el menú puede ocupar dos filas), así que se mide. */

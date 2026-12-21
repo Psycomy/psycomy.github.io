@@ -20,6 +20,10 @@
 
   apply(stored() || (system.matches ? "dark" : "light"));
 
+  /* Menú en una sola fila (main.js lo pasa a iconos si no cabe): se marca ya para que en móvil
+     no se vea un instante en dos filas. Sin JavaScript el menú se reparte en dos filas. */
+  root.classList.add("nav-fit");
+
   var onSystem = function (e) { if (!stored()) apply(e.matches ? "dark" : "light"); };
   if (system.addEventListener) system.addEventListener("change", onSystem);
   else if (system.addListener) system.addListener(onSystem);
