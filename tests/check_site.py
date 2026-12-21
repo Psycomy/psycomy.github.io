@@ -33,6 +33,8 @@ PRIVACY_PATTERNS = [
     (r"\+34", "prefijo telefónico +34"),
     (r"(?<!\d)\d{9}(?!\d)", "número de 9 dígitos"),
 ]
+# Verificación pública del LPIC-1: su identificador tiene 9 dígitos, pero no es un teléfono.
+LPI_VERIFY = "https://lpi.org/verify/LPI000495174/qwl56sz5wr"
 # Patrones personales: viven fuera del repositorio, en un archivo ignorado por git.
 PRIVATE_PATTERNS_FILE = ROOT / ".superpowers" / "private_patterns.txt"
 NOREPLY_SUFFIX = "@users.noreply.github.com"
@@ -82,7 +84,7 @@ GEOMETRY_ATTRS = {"d", "viewbox", "points", "transform", "width", "height", "x",
 
 def check_privacy(html: str, css: str, page: Page) -> list[str]:
     fails = []
-    attrs = " ".join(v for _, a in page.tags for k, v in a.items() if k.lower() not in GEOMETRY_ATTRS)
+    attrs = " ".join(v for _, a in page.tags for k, v in a.items() if k.lower() not in GEOMETRY_ATTRS and v != LPI_VERIFY)
     for name, content in (("index.html (texto)", page.plain), ("index.html (atributos)", attrs),
                           ("styles.css", css)):
         for pattern, label in PRIVACY_PATTERNS:

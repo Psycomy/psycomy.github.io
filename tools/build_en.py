@@ -52,7 +52,7 @@ PAIRS: list[tuple[str, str]] = [
     ("Ver GitHub", "View GitHub"),
     ("Retrato de Antonio J. Pérez, en blanco y negro, con gafas y americana",
      "Black and white portrait of Antonio J. Pérez, wearing glasses and a blazer"),
-    ("Años en sistemas y redes", "Years in systems and networking"),
+    ("Fabricantes de red en producción", "Network vendors in production"),
     ('<dt class="stat-label">Certificaciones</dt>', '<dt class="stat-label">Certifications</dt>'),
     ("Artículos técnicos publicados", "Technical articles published"),
     ("Herramientas open source propias", "Open source tools of my own"),
@@ -217,6 +217,9 @@ PAIRS: list[tuple[str, str]] = [
     ('Inglés<span class="chip-note">B1</span>', 'English<span class="chip-note">B1</span>'),
 
     # Certificaciones
+    ("(credencial en Credly)", "(credential on Credly)"),
+    ("(verificación en LPI)", "(verification at LPI)"),
+    ("Ver credenciales en Credly", "View credentials on Credly"),
     ('use href="#sec-award"/></svg>Certificaciones', 'use href="#sec-award"/></svg>Certifications'),
     ("<h3>Formación</h3>", "<h3>Education</h3>"),
     ('<p class="edu-title">CFGS Administración de Sistemas Informáticos en Red</p>',

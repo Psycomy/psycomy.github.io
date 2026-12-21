@@ -11,6 +11,7 @@ tools
 node_modules
 README.md
 lighthouserc.json
+lighthouserc.mobile.json
 wrangler.jsonc
 .assetsignore
 .gitignore

@@ -35,9 +35,17 @@ jobs:
         run: python tests/check_site.py
 
   lighthouse:
-    name: Lighthouse
+    name: Lighthouse (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: escritorio
+            config: lighthouserc.json
+          - name: móvil   # emulación de móvil y red lenta, la que Lighthouse usa por defecto
+            config: lighthouserc.mobile.json
     steps:
       - uses: actions/checkout@v7
 
@@ -46,13 +54,13 @@ jobs:
           node-version: "22"
 
       - name: Auditoría (rendimiento, accesibilidad, buenas prácticas y SEO)
-        run: npx --yes @lhci/cli@0.15.x autorun
+        run: npx --yes @lhci/cli@0.15.x autorun --config=${{ matrix.config }}
 
       - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse
+          name: lighthouse-${{ matrix.name }}
           path: .lighthouseci/
           include-hidden-files: true
           retention-days: 14

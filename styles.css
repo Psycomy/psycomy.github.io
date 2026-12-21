@@ -825,6 +825,16 @@ code {
 }
 .cert-name { font-weight: 700; letter-spacing: -0.005em; }
 .cert-meta { color: var(--subtle); font-size: var(--fs-sm); }
+/* Con credencial en Credly: el enlace cubre toda la tarjeta */
+.cert { position: relative; }
+a.cert-name { color: inherit; text-decoration: none; }
+a.cert-name::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+a.cert-name:hover { color: var(--accent); }
+a.cert-name:focus-visible { outline: none; }
+a.cert-name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; height: 13px; color: var(--accent); }
+.certs-more { margin-top: var(--s-3); }
+.certs-more .btn-secondary .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .education {
   display: flex;
@@ -1471,7 +1481,7 @@ main { overflow-x: clip; }
 
   /* Fuera: navegación, decoración e interacción */
   .scroll-progress, .skip-link, .site-header, .hero::before, .hero-actions,
-  .hero-status .status-dot, .project-aside, .blog-feature .shot, .timeline-more,
+  .hero-status .status-dot, .project-aside, .blog-feature .shot, .timeline-more, .certs-more, a.cert-name .icon,
   .articles-title, .articles, .chips-legend, .footer-bottom .to-top,
   .contact-eyebrow, .section-icon, .skill-icon { display: none !important; }
 

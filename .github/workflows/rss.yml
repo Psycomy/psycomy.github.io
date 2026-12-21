@@ -1,5 +1,6 @@
 # Actualiza cada día los últimos artículos y el contador del blog desde el RSS de tengoping.com,
 # regenera la versión en inglés y sube el cambio solo si hay algo nuevo.
+# GitHub desactiva las tareas programadas tras 60 días sin actividad: a los 45 se abre un issue de aviso.
 name: Actualizar desde el blog
 
 on:
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write     # para el aviso de inactividad
 
 concurrency:
   group: rss-update
@@ -44,3 +46,9 @@ jobs:
           git add index.html en/index.html
           git commit -m "chore: actualizar artículos del blog desde el RSS"
           git push
+
+      - name: Avisar si la tarea está a punto de desactivarse por inactividad
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/warn_inactive.sh
