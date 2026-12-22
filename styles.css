@@ -467,6 +467,12 @@ code {
   border-radius: 8px;
   background: var(--bg);
 }
+/* Captura con versión clara y oscura: solo se descarga la visible (loading="lazy") */
+.shot .shot-dark { display: none; }
+@media screen {
+  [data-theme="dark"] .shot .shot-dark { display: block; }
+  [data-theme="dark"] .shot .shot-light { display: none; }
+}
 .shot figcaption,
 .terminal figcaption {
   margin-top: var(--s-2);
