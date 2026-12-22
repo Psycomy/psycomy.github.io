@@ -263,17 +263,16 @@
     });
   });
 
-  /* Mapa de red del hero: nodos y enlaces que se desvanecen lejos de la foto, paquetes que
-     viajan despacio por los enlaces y nodos que se encienden cerca del cursor.
-     Con reducir movimiento se dibuja una vez, quieto. Solo se anima mientras el hero se ve. */
-  (function () {
-    var hero = document.querySelector(".hero");
-    var photo = hero && hero.querySelector(".hero-photo");
+  /* Mapa de red (hero y tarjeta de contacto): nodos y enlaces que se desvanecen lejos de un foco,
+     paquetes que viajan despacio por los enlaces y nodos que se encienden cerca del cursor.
+     Con reducir movimiento se dibuja una vez, quieto. Solo se anima mientras su bloque se ve.
+     opts: className; focus(rect del canvas) -> { x, y, r }; step(ancho); colors() -> { accent, line } en "r,g,b". */
+  var netMap = function (host, opts) {
     var canvas = document.createElement("canvas");
-    if (!photo || !canvas.getContext) return;
-    canvas.className = "hero-net";
+    if (!canvas.getContext) return;
+    canvas.className = opts.className;
     canvas.setAttribute("aria-hidden", "true");
-    hero.insertBefore(canvas, hero.firstChild);
+    host.insertBefore(canvas, host.firstChild);
     var ctx = canvas.getContext("2d");
 
     var W = 0, H = 0, cx = 0, cy = 0, R = 1, dpr = 1;
@@ -282,35 +281,28 @@
     var accent = "", line = "";
     var visible = true, running = false, last = 0;
 
-    var rgb = function (name) {
-      var v = getComputedStyle(root).getPropertyValue(name).trim().replace("#", "");
-      if (v.length === 3) v = v.replace(/./g, "$&$&");
-      var n = parseInt(v, 16);
-      return (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255);
-    };
-    var colors = function () { accent = rgb("--accent"); line = rgb("--subtle"); };
+    var colors = function () { var c = opts.colors(); accent = c.accent; line = c.line; };
 
     /* Generador con semilla: la red es siempre la misma para un mismo tamaño */
     var seed = 11;
     var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
 
-    /* Intensidad: máxima detrás de la foto y nula lejos de ella, para no competir con el texto */
+    /* Intensidad: máxima en el foco y nula lejos de él, para no competir con el texto */
     var weight = function (x, y) {
       var d = Math.hypot(x - cx, (y - cy) * 1.15) / R;
       return d >= 1 ? 0 : Math.pow(1 - d, 1.3);
     };
 
     var build = function () {
-      var c = canvas.getBoundingClientRect(), p = photo.getBoundingClientRect();
+      var c = canvas.getBoundingClientRect(), f = opts.focus(c);
       W = c.width; H = c.height;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cx = p.left - c.left + p.width / 2; cy = p.top - c.top + p.height / 2;
-      R = Math.max(360, p.width * 2.4);
+      cx = f.x; cy = f.y; R = f.r;
 
       seed = 11; nodes = []; links = []; packets = [];
-      var step = W < 700 ? 78 : 96;
+      var step = opts.step(W);
       for (var y = step / 2; y < H; y += step) {
         for (var x = step / 2; x < W; x += step) {
           var nx = x + (rnd() - .5) * step * .8, ny = y + (rnd() - .5) * step * .8;
@@ -393,24 +385,57 @@
         if (pending) return;
         pending = true;
         window.requestAnimationFrame(function () { pending = false; build(); draw(0); });
-      }).observe(hero);
+      }).observe(host);
     }
     new MutationObserver(function () { colors(); draw(0); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     if (reduce) return;
 
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }).observe(hero);
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }).observe(host);
     }
     document.addEventListener("visibilitychange", update);
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      hero.addEventListener("pointermove", function (e) {
+      host.addEventListener("pointermove", function (e) {
         var c = canvas.getBoundingClientRect();
         mx = e.clientX - c.left; my = e.clientY - c.top;
       });
-      hero.addEventListener("pointerleave", function () { mx = my = -1e4; });
+      host.addEventListener("pointerleave", function () { mx = my = -1e4; });
     }
     update();
-  })();
+  };
+
+  var rgb = function (name) {
+    var v = getComputedStyle(root).getPropertyValue(name).trim().replace("#", "");
+    if (v.length === 3) v = v.replace(/./g, "$&$&");
+    var n = parseInt(v, 16);
+    return (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255);
+  };
+
+  /* Hero: el foco es la foto */
+  var netPhoto = document.querySelector(".hero .hero-photo");
+  if (netPhoto) netMap(document.querySelector(".hero"), {
+    className: "hero-net",
+    focus: function (c) {
+      var p = netPhoto.getBoundingClientRect();
+      return { x: p.left - c.left + p.width / 2, y: p.top - c.top + p.height / 2, r: Math.max(360, p.width * 2.4) };
+    },
+    step: function (w) { return w < 700 ? 78 : 96; },
+    colors: function () { return { accent: rgb("--accent"), line: rgb("--subtle") }; }
+  });
+
+  /* Contacto: foco arriba a la derecha, lejos del texto */
+  var netCard = document.querySelector(".contact-card");
+  if (netCard) netMap(netCard, {
+    className: "contact-net",
+    focus: function (c) {
+      /* En estrecho el texto ocupa todo el ancho: la red se recoge en la esquina */
+      return c.width < 700
+        ? { x: c.width, y: 0, r: Math.min(300, c.width * .72) }
+        : { x: c.width * .84, y: c.height * .22, r: c.width * .58 };
+    },
+    step: function (w) { return w < 700 ? 56 : 68; },
+    colors: function () { return { accent: rgb("--accent-ink"), line: rgb("--contact-line") }; }
+  });
 
   if (reduce || !("IntersectionObserver" in window)) return;
 

@@ -12,12 +12,19 @@
   --accent-ink: #115e59;
   --accent-tint: #f0fdfa;
 
-  /* Superficies oscuras (botón principal, terminal, tarjeta de contacto) */
+  /* Superficies oscuras (botón principal, terminal) */
   --ink: #1c1917;
   --ink-hover: #292524;
   --on-ink: #ffffff;
   --panel: #1c1917;
   --panel-border: transparent;
+
+  /* Tarjeta de contacto: verde agua en claro, negra en oscuro */
+  --contact-bg: #dcf1ed;
+  --contact-border: #b9ded7;
+  --contact-glow: rgb(20 184 166 / 0.28);
+  --contact-shadow: rgb(15 118 110 / 0.35);
+  --contact-line: #0f766e;
   --shadow-photo: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.18);
 
   color-scheme: light;
@@ -873,7 +880,7 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 
-/* Pie: tarjeta de contacto oscura, tipo panel de terminal, y barra final clara */
+/* Pie: tarjeta de contacto con color propio en cada tema (--contact-*) y barra final */
 .site-footer {
   margin-top: var(--s-5);
   padding-bottom: var(--s-4);
@@ -888,22 +895,26 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
   gap: var(--s-4) var(--s-5);
   padding: var(--s-6) var(--s-5) var(--s-5);
   border-radius: 16px;
-  border: 1px solid var(--panel-border);
-  background: var(--panel);
-  color: #e7e5e4;
-  box-shadow: 0 24px 48px -28px rgb(15 118 110 / 0.45);
+  border: 1px solid var(--contact-border);
+  background: var(--contact-bg);
+  color: var(--text);
+  box-shadow: 0 24px 48px -28px var(--contact-shadow);
 }
 .contact-card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(45% 80% at 90% 0%, rgb(20 184 166 / 0.22), transparent 70%),
-    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 32px 32px;
-  -webkit-mask-image: linear-gradient(110deg, transparent 15%, #000 75%);
-  mask-image: linear-gradient(110deg, transparent 15%, #000 75%);
+  background: radial-gradient(45% 80% at 90% 0%, var(--contact-glow), transparent 70%);
+  pointer-events: none;
+}
+/* El mismo mapa de red del hero (main.js) */
+.contact-net {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 .contact-eyebrow {
@@ -911,7 +922,7 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
   align-items: center;
   gap: 10px;
   margin-bottom: var(--s-3);
-  color: #5eead4;
+  color: var(--accent-ink);
   font-family: var(--mono);
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
@@ -920,14 +931,14 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #fff;
+  color: var(--text);
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.footer-title .section-icon { background: rgb(255 255 255 / 0.08); color: #5eead4; }
-.footer-text { margin-top: var(--s-2); color: #a8a29e; font-size: var(--fs-md); }
+.footer-title .section-icon { background: var(--surface); color: var(--accent-ink); }
+.footer-text { margin-top: var(--s-2); color: var(--muted); font-size: var(--fs-md); }
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -940,17 +951,17 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid rgb(255 255 255 / 0.18);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.03);
-  color: #fff;
+  background: var(--surface); /* opaco: la red pasa por detrás */
+  color: var(--text);
   font-weight: 600;
   text-decoration: none;
 }
-.footer-links a:hover { border-color: #5eead4; color: #fff; }
-.footer-links li:first-child a { background: #fff; color: #1c1917; border-color: #fff; }
-.footer-links li:first-child a:hover { background: #ccfbf1; border-color: #ccfbf1; color: #1c1917; }
-.site-footer .contact-card :focus-visible { outline-color: #5eead4; }
+.footer-links a:hover { border-color: var(--accent); color: var(--text); }
+.footer-links li:first-child a { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.footer-links li:first-child a:hover { background: var(--ink-hover); border-color: var(--ink-hover); color: var(--on-ink); }
+.site-footer .contact-card :focus-visible { outline-color: var(--accent-ink); }
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -1008,6 +1019,11 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
     --on-ink: #1c1917;
     --panel: #050505;
     --panel-border: #292524;
+    --contact-bg: #050505;
+    --contact-border: #292524;
+    --contact-glow: rgb(20 184 166 / 0.16);
+    --contact-shadow: rgb(45 212 191 / 0.25);
+    --contact-line: #a8a29e;
     --shadow-photo: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -16px rgb(0 0 0 / 0.7);
   }
   .hero-photo { border-color: var(--border-strong); }
@@ -1019,7 +1035,6 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
     background-image: linear-gradient(100deg, var(--accent-ink), var(--accent) 35%, #99f6e4 55%, var(--accent-ink));
   }
   .scroll-progress { background: linear-gradient(90deg, #0d9488, var(--accent)); }
-  .contact-card { box-shadow: 0 24px 48px -28px rgb(45 212 191 / 0.25); }
 }
 
 /* Responsive */
@@ -1453,7 +1468,7 @@ main { overflow-x: clip; }
    Un documento limpio, tipo CV: tinta negra sobre blanco, una columna,
    sin navegación ni botones, y con las direcciones de los enlaces escritas. */
 @media print {
-  .hero-net, .t-caret, .section-chevron { display: none !important; }
+  .hero-net, .contact-net, .t-caret, .section-chevron { display: none !important; }
   .section-body[hidden] { display: block !important; content-visibility: visible !important; }
   .terminal .t-line { opacity: 1 !important; transform: none !important; }
   .project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: none !important; background-image: none !important; }
