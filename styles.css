@@ -139,7 +139,6 @@ code {
   white-space: nowrap;
   color: var(--text);
   font-weight: 600;
-  letter-spacing: -0.01em;
   text-decoration: none;
 }
 .brand:hover { color: var(--text); }
@@ -713,7 +712,6 @@ code {
   gap: 8px;
   font-size: var(--fs-base);
   font-weight: 600;
-  letter-spacing: -0.005em;
 }
 .skill-icon {
   flex: none;
@@ -772,7 +770,6 @@ code {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  letter-spacing: -0.005em;
 }
 .skills-row .chips { margin-top: 0; }
 .skills-lab .skill-icon { background: transparent; border: 1px dashed var(--border-strong); color: var(--muted); padding: 5px; }
@@ -815,7 +812,7 @@ code {
   flex-direction: column;
   min-width: 0;
 }
-.cert-name { font-weight: 600; letter-spacing: -0.005em; }
+.cert-name { font-weight: 600; }
 .cert-meta { color: var(--subtle); font-size: var(--fs-sm); }
 /* Con credencial en Credly: el enlace cubre toda la tarjeta */
 .cert { position: relative; }
@@ -841,7 +838,7 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
 .education .cert-logo {
   fill: none;
   stroke: var(--muted);
-  stroke-width: 1.75;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -985,7 +982,6 @@ a.cert-name .icon { position: absolute; top: 8px; right: 8px; width: 13px; heigh
   .flow-steps li:last-child::before { background: var(--accent); }
   .cert-logo { fill: var(--muted); }
   .status-dot { background: #22c55e; }
-  .scroll-progress { background: linear-gradient(90deg, #0d9488, var(--accent)); }
 }
 
 /* Responsive */
@@ -1041,7 +1037,7 @@ html.nav-as-icons .nav-icon {
   height: 20px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1138,7 +1134,7 @@ html.nav-as-icons .nav-label {
   right: 0;
   z-index: 20;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), #14b8a6);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   pointer-events: none;
@@ -1356,7 +1352,6 @@ main { overflow-x: clip; }
   .section-body[hidden] { display: block !important; content-visibility: visible !important; }
   .terminal .t-line { opacity: 1 !important; transform: none !important; }
   .project, .skill-card, .cert, .education, .blog-feature, .skills-extra { box-shadow: none !important; background-image: none !important; }
-  .hero-photo { translate: none !important; }
   @page { size: A4; margin: 14mm 14mm 16mm; }
 
   :root {

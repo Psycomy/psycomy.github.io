@@ -194,9 +194,9 @@ PAIRS: list[tuple[str, str]] = [
 
     # Habilidades
     ('-title">Habilidades', '-title">Skills'),
-    ("Ordenadas por relevancia. Distingo lo que uso en producción de lo que he trabajado en formación y en mi laboratorio.",
-     "Ordered by relevance. I separate what I use in production from what I have worked with in training and in my lab."),
-    ('<span class="chip">En producción</span>', '<span class="chip">In production</span>'),
+    ("Ordenadas por relevancia. Distingo lo que uso en producción y en mis proyectos de lo que he trabajado en formación y en mi laboratorio.",
+     "Ordered by relevance. I separate what I use in production and in my own projects from what I have worked with in training and in my lab."),
+    ('<span class="chip">En producción y proyectos propios</span>', '<span class="chip">In production and own projects</span>'),
     ('<span class="chip chip--lab">Formación y laboratorio</span>', '<span class="chip chip--lab">Training and lab</span>'),
     ("Virtualización y contenedores", "Virtualisation and containers"),
     ('use href="#si-network"/></svg>Redes', 'use href="#si-network"/></svg>Networking'),

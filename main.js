@@ -1,5 +1,5 @@
 /* Animaciones ligeras: barra de progreso, sección activa, aparición al hacer scroll, terminal que se escribe,
-   contadores del hero, mapa de red del hero y paralaje de la foto.
+   contadores del hero y mapa de red.
    Sin dependencias. Con prefers-reduced-motion solo se mantiene lo que no es movimiento. */
 (function () {
   "use strict";
@@ -481,22 +481,6 @@
     };
     window.setTimeout(function () { window.requestAnimationFrame(step); }, 550);
   });
-
-  /* Paralaje leve de la foto del hero (solo con ratón y pantalla ancha) */
-  var heroBox = document.querySelector(".hero");
-  var heroPhoto = heroBox && heroBox.querySelector(".hero-photo");
-  if (heroPhoto && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var wide = window.matchMedia("(min-width: 881px)");
-    var drift = false;
-    var move = function () {
-      var y = window.scrollY;
-      heroPhoto.style.translate = wide.matches && y < heroBox.offsetHeight + 200 ? "0 " + Math.min(y * 0.12, 60).toFixed(1) + "px" : "";
-      drift = false;
-    };
-    window.addEventListener("scroll", function () {
-      if (!drift) { drift = true; window.requestAnimationFrame(move); }
-    }, { passive: true });
-  }
 
   /* Aparición progresiva: solo lo que aún no está en pantalla, para que nada parpadee al cargar. */
   var targets = document.querySelectorAll([

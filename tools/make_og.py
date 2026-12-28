@@ -17,13 +17,13 @@ DOMAIN = "antoniojperez.tengoping.com"
 TEXTS = {
     "og.png": {
         "lang": "es",
-        "title": "Mi trabajo empieza antes de que algo falle.",
+        "title": "Mi trabajo empieza antes de que algo falle",
         "role": "Administrador de Sistemas y Redes",
         "sub": "Linux, virtualización y monitorización",
     },
     "og-en.png": {
         "lang": "en",
-        "title": "My work starts before anything fails.",
+        "title": "My work starts before anything fails",
         "role": "Systems and Network Administrator",
         "sub": "Linux, virtualisation and monitoring",
     },
@@ -42,7 +42,7 @@ TEMPLATE = """<!DOCTYPE html>
     font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   }}
   .name {{ margin: 0 0 22px; color: #57534e; font-size: 26px; font-weight: 600; }}
-  h1 {{ margin: 0; max-width: 900px; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; }}
+  h1 {{ margin: 0; max-width: 900px; font-size: 76px; font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; }}
   .foot {{ display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }}
   .role {{ margin: 0; font-size: 24px; font-weight: 700; }}
   .sub {{ margin: 6px 0 0; color: #57534e; font-size: 22px; }}
