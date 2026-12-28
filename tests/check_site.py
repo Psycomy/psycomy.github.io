@@ -418,18 +418,17 @@ def check_footer_icons(html: str, css: str, page: Page) -> list[str]:
 
 
 def check_section_icons(html: str, css: str, page: Page) -> list[str]:
-    """Cada título de sección (y el del pie) empieza con un icono decorativo que existe en el sprite."""
+    """Los títulos de sección (y el del pie) van sin icono; los del menú móvil (main.js) existen en el sprite."""
     fails = []
     titles = re.findall(r'<h2 class="(?:section|footer)-title"[^>]*>(.*?)</h2>', html, re.S)
     if len(titles) < 7:
         fails.append(f"se esperaban 7 títulos de sección (hay {len(titles)})")
-    for body in titles:
-        icon = re.match(r'<svg class="section-icon" aria-hidden="true"><use href="#([\w-]+)"/></svg>', body)
-        label = re.sub(r"<[^>]+>", "", body)
-        if not icon:
-            fails.append(f"la sección «{label}» no tiene icono")
-        elif f'<symbol id="{icon.group(1)}"' not in html:
-            fails.append(f"el icono #{icon.group(1)} de «{label}» no existe")
+    fails += [f"el título «{re.sub(r'<[^>]+>', '', b)}» lleva icono" for b in titles if "<svg" in b]
+    script = (ROOT / "main.js").read_text(encoding="utf-8")
+    icons = dict(re.findall(r'"([\w-]+)": "(sec-[\w-]+)"', script))
+    for target in re.findall(r'href="#([\w-]+)"', "".join(re.findall(r'<ul class="nav">(.*?)</ul>', html, re.S))):
+        if f'<symbol id="{icons.get(target)}"' not in html:
+            fails.append(f"el enlace #{target} del menú móvil no tiene icono en el sprite")
     return fails
 
 

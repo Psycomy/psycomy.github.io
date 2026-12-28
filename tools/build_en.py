@@ -44,8 +44,8 @@ PAIRS: list[tuple[str, str]] = [
 
     # Hero
     ("Actualmente en Avatel Telecom", "Currently at Avatel Telecom"),
-    ('Mi trabajo empieza <span class="hero-key">antes de que algo falle</span>.',
-     'My work starts <span class="hero-key">before anything fails</span>.'),
+    ('Mi trabajo empieza <span class="hero-key">antes de que algo falle</span>',
+     'My work starts <span class="hero-key">before anything fails</span>'),
     ("Administrador de Sistemas y Redes en entornos de producción de operadores de telecomunicaciones: Linux, virtualización con Proxmox y VMware, redes multifabricante y monitorización con Zabbix y SNMP, con experiencia previa en ciberseguridad (SOC y consultoría).",
      "Systems and Network Administrator in production environments at telecom operators: Linux, virtualisation with Proxmox and VMware, multi-vendor networks and monitoring with Zabbix and SNMP, with a background in cybersecurity (SOC and consulting)."),
     ("Contactar por LinkedIn", "Contact me on LinkedIn"),
@@ -58,7 +58,7 @@ PAIRS: list[tuple[str, str]] = [
     ("Herramientas open source propias", "Open source tools of my own"),
 
     # Sobre mí
-    ('use href="#sec-user"/></svg>Sobre mí', 'use href="#sec-user"/></svg>About me'),
+    ('-title">Sobre mí', '-title">About me'),
     ("Empecé en la logística. Me formé como Técnico Superior en Gestión del Transporte y pasé casi diez años gestionando transporte, tráfico y clientes.",
      "I started out in logistics: I trained in Transport Management (Higher Vocational Diploma) and spent almost ten years managing transport, traffic and customers."),
     ("En 2020 di el salto a IT con el ciclo superior de Administración de Sistemas Informáticos en Red. Empecé en ciberseguridad, como analista en el SOC de EY y como consultor en KPMG, elaborando planes directores según el NIST Cybersecurity Framework.",
@@ -67,8 +67,8 @@ PAIRS: list[tuple[str, str]] = [
      "Since 2023 I have worked on carrier systems and networks: first in Wiber's NOC, where I built monitoring from scratch, and, after the acquisition by Avatel Telecom, as a systems administrator on the corporate platform. I want to keep growing in this role, with a focus on Linux, virtualisation, networking, automation and high availability."),
 
     # Experiencia
-    ('use href="#sec-briefcase"/></svg>Experiencia', 'use href="#sec-briefcase"/></svg>Experience'),
-    ("Lo que hago y he hecho en cada puesto, sin adornos.", "What I do and have done in each role, without embellishment."),
+    ('-title">Experiencia', '-title">Experience'),
+    ("Lo que hago y he hecho en cada puesto.", "What I do and have done in each role."),
     ("ene. 2026</time> – actualidad", "Jan 2026</time> – present"),
     (">ene. 2023<", ">Jan 2023<"),
     (">ene. 2026<", ">Jan 2026<"),
@@ -129,7 +129,7 @@ PAIRS: list[tuple[str, str]] = [
     ("Ver trayectoria en LinkedIn", "See my full career on LinkedIn"),
 
     # Proyectos
-    ('use href="#sec-branch"/></svg>Proyectos', 'use href="#sec-branch"/></svg>Projects'),
+    ('-title">Proyectos', '-title">Projects'),
     ("Herramientas open source que he diseñado y mantengo.", "Open source tools I have designed and maintain."),
     ("Lista diaria de direcciones IP maliciosas, atacantes y servidores de control de botnets, que se carga sola en el firewall de routers MikroTik con RouterOS v7.",
      "A daily list of malicious IP addresses, attackers and botnet command-and-control servers that loads itself into the firewall of MikroTik routers running RouterOS v7."),
@@ -193,7 +193,7 @@ PAIRS: list[tuple[str, str]] = [
     ("Salida del instalador al terminar, según el README del proyecto.", "Installer output on completion, as shown in the project README."),
 
     # Habilidades
-    ('use href="#sec-wrench"/></svg>Habilidades', 'use href="#sec-wrench"/></svg>Skills'),
+    ('-title">Habilidades', '-title">Skills'),
     ("Ordenadas por relevancia. Distingo lo que uso en producción de lo que he trabajado en formación y en mi laboratorio.",
      "Ordered by relevance. I separate what I use in production from what I have worked with in training and in my lab."),
     ('<span class="chip">En producción</span>', '<span class="chip">In production</span>'),
@@ -220,14 +220,14 @@ PAIRS: list[tuple[str, str]] = [
     ("(credencial en Credly)", "(credential on Credly)"),
     ("(verificación en LPI)", "(verification at LPI)"),
     ("Ver credenciales en Credly", "View credentials on Credly"),
-    ('use href="#sec-award"/></svg>Certificaciones', 'use href="#sec-award"/></svg>Certifications'),
+    ('-title">Certificaciones', '-title">Certifications'),
     ("<h3>Formación</h3>", "<h3>Education</h3>"),
     ('<p class="edu-title">CFGS Administración de Sistemas Informáticos en Red</p>',
      '<p class="edu-title">Higher Vocational Diploma in Network Systems Administration (CFGS ASIR)</p>'),
     ('aria-hidden="true"><use href="#i-award"/></svg>Matrícula de Honor</p>', 'aria-hidden="true"><use href="#i-award"/></svg>Graduated with Honours (Matrícula de Honor)</p>'),
 
     # Blog
-    ('use href="#sec-file"/></svg>Blog técnico', 'use href="#sec-file"/></svg>Technical blog'),
+    ('-title">Blog técnico', '-title">Technical blog'),
     ('Escribo en <a href="https://tengoping.com" target="_blank" rel="noopener">tengoping.com</a> sobre Linux, redes, seguridad y self-hosting.',
      'I write about Linux, networking, security and self-hosting on <a href="https://tengoping.com" target="_blank" rel="noopener">tengoping.com</a> (in Spanish).'),
     ("Captura de la portada de tengoping.com: «Blog técnico de sysadmin y redes, en español», con el número de artículos y categorías",
@@ -245,7 +245,6 @@ PAIRS: list[tuple[str, str]] = [
     ('<span class="article-meta">Sistemas</span>', '<span class="article-meta">Systems</span>'),
 
     # Pie
-    ('<span class="status-dot" aria-hidden="true"></span>Contacto</p>', '<span class="status-dot" aria-hidden="true"></span>Contact</p>'),
     ("¿Hablamos?", "Let's talk"),
     ("La forma más rápida de contactarme es por LinkedIn.", "The quickest way to reach me is on LinkedIn."),
     ("Antonio J. Pérez · Systems and Network Administrator</p>", "Antonio J. Pérez · Systems and Network Administrator</p>"),
